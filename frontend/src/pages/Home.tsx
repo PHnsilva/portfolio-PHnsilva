@@ -158,6 +158,7 @@ export default function Home() {
           </nav>
           <div
             className="github-catalog-grid"
+            role="group"
             aria-label={pick(b('Projetos organizados por categoria e subseção', 'Projects by category and subsection'))}
           >
             {publicCollections.map((collection) => {
