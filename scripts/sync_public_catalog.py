@@ -414,11 +414,7 @@ def run() -> None:
     ]
     outputs.append((PORTFOLIO, PORTFOLIO_PATH, render_typescript(projects, categories), "portfolio"))
     for target, path, content, label in outputs:
-        issue = (
-            "https://github.com/PHnsilva/portfolio-PHnsilva/issues/9"
-            if target == PORTFOLIO
-            else "https://github.com/PHnsilva/RepoAtlas/issues/2"
-        )
+        issue = "https://github.com/PHnsilva/portfolio-PHnsilva/issues/9"
         print(f"{target}: {sync_target(target, path, content, label, issue, write_token)}")
 
 
