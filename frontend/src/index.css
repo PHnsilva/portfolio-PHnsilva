@@ -1403,14 +1403,13 @@ h2 {
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 85px;
-  
+  }
   .github-catalog-grid {
     grid-template-columns: 1fr;
   }
   .github-catalog-category[open] {
     grid-column: auto;
   }
-}
   .container {
     width: calc(100% - 40px);
   }
