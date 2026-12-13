@@ -31,7 +31,7 @@ No repositório `portfolio-PHnsilva`, configure:
 | Segredo | `ATLAS_READ_APP_PRIVATE_KEY` |
 | Segredo | `COLLECTION_WRITE_APP_PRIVATE_KEY` |
 
-Os IDs são valores de configuração; as chaves privadas e o nome do repositório do catálogo ficam somente nos segredos do GitHub. Não os armazene no código, no catálogo público ou em mensagens.
+Os IDs são valores de configuração. Em `CATALOG_REPOSITORY_NAME`, informe somente o nome do repositório privado, sem o proprietário. As chaves privadas e esse nome ficam nos segredos do GitHub; não os armazene no código, no catálogo público ou em mensagens.
 
 As alterações de catálogo e do workflow precisam estar integradas nas respectivas branches padrão antes da ativação. Depois, execute o workflow manualmente e confira os PRs produzidos antes de integrar qualquer um.
 
