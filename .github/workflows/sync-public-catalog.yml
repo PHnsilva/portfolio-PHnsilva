@@ -27,7 +27,7 @@ jobs:
           app-id: ${{ vars.ATLAS_READ_APP_ID }}
           private-key: ${{ secrets.ATLAS_READ_APP_PRIVATE_KEY }}
           owner: PHnsilva
-          repositories: RepoAtlas
+          repositories: ${{ secrets.CATALOG_REPOSITORY_NAME }}
           permission-contents: read
 
       - name: Create publication token
@@ -44,6 +44,6 @@ jobs:
       - name: Generate collection updates and open review pull requests
         env:
           ATLAS_READ_TOKEN: ${{ steps.atlas-token.outputs.token }}
-          CATALOG_SOURCE_REPOSITORY: ${{ secrets.CATALOG_SOURCE_REPOSITORY }}
+          CATALOG_REPOSITORY_NAME: ${{ secrets.CATALOG_REPOSITORY_NAME }}
           COLLECTION_WRITE_TOKEN: ${{ steps.publication-token.outputs.token }}
         run: python scripts/sync_public_catalog.py
