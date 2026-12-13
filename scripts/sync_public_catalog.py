@@ -15,7 +15,7 @@ import urllib.request
 from typing import Any
 
 API = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
-ATLAS = "PHnsilva/RepoAtlas"
+CATALOG_SOURCE = os.environ.get("CATALOG_SOURCE_REPOSITORY", "")
 COLLECTIONS = {
     "applications": "PHnsilva/Aplicacoes",
     "services_and_integrations": "PHnsilva/Servicos-e-Integracoes",
@@ -46,7 +46,7 @@ def api(method: str, path: str, token: str, payload: Any = None, missing_ok: boo
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
         "Content-Type": "application/json",
-        "User-Agent": "RepoAtlas-public-catalog-sync",
+        "User-Agent": "public-project-catalog-sync",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -391,11 +391,13 @@ def run() -> None:
     write_token = os.environ.get("COLLECTION_WRITE_TOKEN", "")
     if not read_token or not write_token:
         raise SyncError("The required GitHub App tokens are not configured.")
-    atlas = repo(ATLAS, read_token)
+    if not CATALOG_SOURCE:
+        raise SyncError("The catalog source repository is not configured.")
+    atlas = repo(CATALOG_SOURCE, read_token)
     branch = atlas.get("default_branch")
     if not isinstance(branch, str) or not branch:
         raise SyncError("The central catalog has no default branch.")
-    source = file(ATLAS, "catalog/repositories.json", branch, read_token)
+    source = file(CATALOG_SOURCE, "catalog/repositories.json", branch, read_token)
     if source is None:
         raise SyncError("The central catalog file is missing.")
     try:
