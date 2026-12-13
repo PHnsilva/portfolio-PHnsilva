@@ -308,8 +308,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Sofiee",
             "name": "Sofiee",
             "nameEn": "Sofiee",
-            "summary": "Assistente pessoal por texto e voz, com ações em dispositivos e aplicações.",
-            "summaryEn": "Personal assistant for text and voice, with actions across devices and applications.",
+            "summary": "Planejado: assistente pessoal para conversas por texto e voz e controle de dispositivos e aplicações.",
+            "summaryEn": "Planned personal assistant for text and voice conversations and device and application control.",
             "icon": "✨",
             "teamProject": false
           }
