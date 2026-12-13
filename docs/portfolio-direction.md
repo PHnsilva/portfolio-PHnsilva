@@ -26,6 +26,10 @@ Seis projetos com captura real, resumo curto e até três tecnologias no cartão
 
 As imagens e seus limites estão registrados em [project-images.md](project-images.md). Capturas de login mostram a interface de acesso, não comprovam a operação de funcionalidades internas. Dados clínicos e sessões autenticadas não são incluídos.
 
+## Coleções do GitHub
+
+A seção “Explore por coleção” da página inicial direciona para os cinco repositórios públicos de categoria e para o acervo de engenharia Triangulum. Os seis projetos em destaque permanecem como seleção editorial independente das coleções.
+
 ## Referências de apresentação
 
 - [Brittany Chiang](https://brittanychiang.com/): hierarquia e apresentação de projetos.
