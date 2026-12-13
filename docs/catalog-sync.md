@@ -12,7 +12,7 @@ O workflow `.github/workflows/sync-public-catalog.yml` oferece execução manual
 
 Antes de gerar qualquer saída, o sincronizador consulta publicamente cada repositório listado e confirma que o GitHub o identifica como público. Cada destino é comparado à sua branch padrão. Quando há divergência, o workflow cria ou atualiza uma branch de sincronização e abre um PR. A execução não grava diretamente nas branches padrão, não faz merge e não modifica os pins do perfil.
 
-Os destinos são os cinco repositórios de coleção e o próprio portfólio. Para evitar PRs duplicados, o sincronizador reconhece conteúdo igual em PR aberto e atualiza PRs de sincronização existentes.
+Os destinos são os cinco repositórios de coleção e o próprio portfólio. Nos README, somente a seção cercada por marcadores é gerada; conteúdo editorial antes ou depois dela é preservado. Para evitar PRs duplicados, o sincronizador reconhece conteúdo igual em PR aberto e atualiza PRs de sincronização existentes.
 
 ## Configuração
 
