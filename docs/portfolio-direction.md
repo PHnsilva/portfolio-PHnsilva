@@ -28,7 +28,7 @@ As imagens e seus limites estão registrados em [project-images.md](project-imag
 
 ## Coleções do GitHub
 
-A seção “Explore por coleção” da página inicial direciona para os cinco repositórios públicos de categoria e para o acervo de engenharia Triangulum. Os seis projetos em destaque permanecem como seleção editorial independente das coleções.
+A seção “Explore por coleção” aparece antes dos projetos em destaque e direciona para os cinco repositórios públicos de categoria e para o acervo de engenharia Triangulum. Os cartões em destaque permanecem como seleção editorial independente das coleções.
 
 ## Referências de apresentação
 
