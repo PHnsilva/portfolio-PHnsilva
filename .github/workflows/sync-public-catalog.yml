@@ -3,7 +3,10 @@ name: Sync public catalog
 on:
   workflow_dispatch:
   schedule:
-    - cron: '19 8 * * *'
+    - cron: '30 4 * * *'
+      timezone: "America/Sao_Paulo"
+    - cron: '30 16 * * *'
+      timezone: "America/Sao_Paulo"
 
 permissions:
   contents: read
