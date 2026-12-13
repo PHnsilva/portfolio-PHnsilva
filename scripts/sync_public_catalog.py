@@ -27,6 +27,8 @@ PORTFOLIO = "PHnsilva/portfolio-PHnsilva"
 PORTFOLIO_PATH = "frontend/src/data/collections.generated.ts"
 BRANCH_PREFIX = "automation-catalog-sync-"
 MARKER = "<!-- public-catalog-sync -->"
+README_START = "<!-- repoatlas:generated-collection:start -->"
+README_END = "<!-- repoatlas:generated-collection:end -->"
 
 
 class SyncError(Exception):
@@ -209,7 +211,7 @@ def render_readme(category: dict[str, Any], projects: list[dict[str, Any]]) -> s
                 "",
                 item["collection_summary"].strip(),
             ])
-    return "\n".join(lines).rstrip() + "\n"
+    return README_START + "\n" + "\n".join(lines).rstrip() + "\n" + README_END + "\n"
 
 
 def render_typescript(projects: list[dict[str, Any]], categories: dict[str, dict[str, Any]]) -> str:
@@ -264,8 +266,39 @@ def pulls(repository: str, base: str, token: str) -> list[dict[str, Any]]:
     return result
 
 
+def same_generated_output(path: str, current: dict[str, str] | None, expected: str) -> bool:
+    if current is None:
+        return False
+    if path != "README.md":
+        return current["content"] == expected
+    text = current["content"]
+    if text.count(README_START) != 1 or text.count(README_END) != 1:
+        return False
+    start = text.index(README_START)
+    end = text.index(README_END, start) + len(README_END)
+    return text[start:end] + "\n" == expected
+
+
+def compose_readme(existing: str, generated: str) -> str:
+    has_start = README_START in existing
+    has_end = README_END in existing
+    if has_start != has_end or existing.count(README_START) > 1 or existing.count(README_END) > 1:
+        raise SyncError("A collection README has malformed generated-content markers.")
+    if not has_start:
+        # The initial collection READMEs contain only the prior generated project list.
+        return generated
+    start = existing.index(README_START)
+    end = existing.index(README_END, start) + len(README_END)
+    before = existing[:start].strip()
+    after = existing[end:].strip()
+    parts = [part for part in (before, generated.rstrip(), after) if part]
+    return "\n\n".join(parts) + "\n"
+
+
 def write_file(repository: str, path: str, branch: str, content: str, token: str) -> None:
     current = file(repository, path, branch, token)
+    if path == "README.md":
+        content = compose_readme(current["content"] if current is not None else "", content)
     payload: dict[str, Any] = {
         "message": "chore(catalog): sync generated public collection",
         "content": base64.b64encode(content.encode("utf-8")).decode("ascii"),
@@ -292,7 +325,7 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
     if not isinstance(base, str) or not base:
         raise SyncError("A destination has no default branch.")
     current = file(repository, path, base, token)
-    current_matches = current is not None and current["content"] == content
+    current_matches = same_generated_output(path, current, content)
 
     sync_pr = None
     for pull in pulls(repository, base, token):
@@ -301,7 +334,7 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
         if not isinstance(branch, str) or (head.get("repo") or {}).get("full_name") != repository:
             continue
         candidate = file(repository, path, branch, token)
-        if candidate is not None and candidate["content"] == content:
+        if same_generated_output(path, candidate, content):
             return "already proposed"
         if branch.startswith(BRANCH_PREFIX) and sync_pr is None:
             sync_pr = pull
