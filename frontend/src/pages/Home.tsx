@@ -123,6 +123,39 @@ export default function Home() {
         tabIndex={-1}
         aria-labelledby="projects-title"
       >
+        <div className="github-collections" id="colecoes">
+          <div className="github-collections-heading">
+            <div>
+              <p className="eyebrow">{pick(b('NO GITHUB', 'ON GITHUB'))}</p>
+              <h3>{pick(b('Explore por coleção', 'Explore by collection'))}</h3>
+            </div>
+            <span aria-hidden="true">↘</span>
+          </div>
+          <nav
+            className="github-collections-grid"
+            aria-label={pick(b('Coleções de projetos no GitHub', 'Project collections on GitHub'))}
+          >
+            {[
+              { href: 'https://github.com/PHnsilva/Aplicacoes', icon: '🧩', name: b('Aplicações', 'Applications') },
+              { href: 'https://github.com/PHnsilva/Servicos-e-Integracoes', icon: '🔌', name: b('Serviços e Integrações', 'Services & Integrations') },
+              { href: 'https://github.com/PHnsilva/Ferramentas', icon: '🧰', name: b('Ferramentas', 'Tools') },
+              { href: 'https://github.com/PHnsilva/IA-Aplicada', icon: '🤖', name: b('IA Aplicada', 'Applied AI') },
+              { href: 'https://github.com/PHnsilva/Jogos', icon: '🎮', name: b('Jogos', 'Games') },
+              { href: 'https://github.com/PHnsilva/Triangulum', icon: '📐', name: b('Triangulum', 'Triangulum') },
+            ].map((collection) => (
+              <a
+                key={collection.href}
+                href={collection.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="github-collection-icon" aria-hidden="true">{collection.icon}</span>
+                <span className="github-collection-name">{pick(collection.name)}</span>
+                <span className="github-collection-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        </div>
         <div className="section-heading">
           <div>
             <p className="eyebrow">
@@ -173,39 +206,6 @@ export default function Home() {
           {pick(b('Mais projetos no GitHub', 'More projects on GitHub'))}
           <span aria-hidden="true">↗</span>
         </a>
-        <div className="github-collections" id="colecoes">
-          <div className="github-collections-heading">
-            <div>
-              <p className="eyebrow">{pick(b('NO GITHUB', 'ON GITHUB'))}</p>
-              <h3>{pick(b('Explore por coleção', 'Explore by collection'))}</h3>
-            </div>
-            <span aria-hidden="true">↘</span>
-          </div>
-          <nav
-            className="github-collections-grid"
-            aria-label={pick(b('Coleções de projetos no GitHub', 'Project collections on GitHub'))}
-          >
-            {[
-              { href: 'https://github.com/PHnsilva/Aplicacoes', icon: '🧩', name: b('Aplicações', 'Applications') },
-              { href: 'https://github.com/PHnsilva/Servicos-e-Integracoes', icon: '🔌', name: b('Serviços e Integrações', 'Services & Integrations') },
-              { href: 'https://github.com/PHnsilva/Ferramentas', icon: '🧰', name: b('Ferramentas', 'Tools') },
-              { href: 'https://github.com/PHnsilva/IA-Aplicada', icon: '🤖', name: b('IA Aplicada', 'Applied AI') },
-              { href: 'https://github.com/PHnsilva/Jogos', icon: '🎮', name: b('Jogos', 'Games') },
-              { href: 'https://github.com/PHnsilva/Triangulum', icon: '📐', name: b('Triangulum', 'Triangulum') },
-            ].map((collection) => (
-              <a
-                key={collection.href}
-                href={collection.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="github-collection-icon" aria-hidden="true">{collection.icon}</span>
-                <span className="github-collection-name">{pick(collection.name)}</span>
-                <span className="github-collection-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </nav>
-        </div>
       </section>
       <section
         className="about-section container"
