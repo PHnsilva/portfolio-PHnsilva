@@ -18,7 +18,7 @@ Os destinos são os cinco repositórios de coleção e o próprio portfólio. No
 
 São necessárias duas GitHub Apps:
 
-1. **Leitura do catálogo**: instalada somente em `PHnsilva/RepoAtlas`, com permissão `Contents: read`.
+1. **Leitura do catálogo**: instalada somente em `PHnsilva/catálogo privado central`, com permissão `Contents: read`.
 2. **Publicação de coleções**: instalada em `Aplicacoes`, `Servicos-e-Integracoes`, `Ferramentas`, `IA-Aplicada`, `Jogos` e `portfolio-PHnsilva`, com permissões `Contents: read/write` e `Pull requests: read/write`.
 
 No repositório `portfolio-PHnsilva`, configure:
@@ -27,10 +27,11 @@ No repositório `portfolio-PHnsilva`, configure:
 | --- | --- |
 | Variável | `ATLAS_READ_APP_ID` |
 | Variável | `COLLECTION_WRITE_APP_ID` |
+| Segredo | `CATALOG_SOURCE_REPOSITORY` |
 | Segredo | `ATLAS_READ_APP_PRIVATE_KEY` |
 | Segredo | `COLLECTION_WRITE_APP_PRIVATE_KEY` |
 
-Os IDs são valores de configuração; as chaves privadas ficam somente nos segredos do GitHub. Não as armazene no código, no catálogo ou em mensagens.
+Os IDs são valores de configuração; as chaves privadas e o identificador do catálogo ficam somente nos segredos do GitHub. Não os armazene no código, no catálogo público ou em mensagens.
 
 As alterações de catálogo e do workflow precisam estar integradas nas respectivas branches padrão antes da ativação. Depois, execute o workflow manualmente e confira os PRs produzidos antes de integrar qualquer um.
 
