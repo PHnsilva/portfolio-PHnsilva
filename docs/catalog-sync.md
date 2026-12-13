@@ -10,7 +10,7 @@ A seleção editorial de projetos em destaque permanece em `frontend/src/data/pr
 
 O workflow `.github/workflows/sync-public-catalog.yml` oferece execução manual e agenda diária às 08:19 UTC. Usa um runner hospedado padrão, a API do GitHub e a biblioteca padrão do Python.
 
-Cada destino é comparado à sua branch padrão. Quando há divergência, o workflow cria ou atualiza uma branch de sincronização e abre um PR. A execução não grava diretamente nas branches padrão, não faz merge e não modifica os pins do perfil.
+Antes de gerar qualquer saída, o sincronizador consulta publicamente cada repositório listado e confirma que o GitHub o identifica como público. Cada destino é comparado à sua branch padrão. Quando há divergência, o workflow cria ou atualiza uma branch de sincronização e abre um PR. A execução não grava diretamente nas branches padrão, não faz merge e não modifica os pins do perfil.
 
 Os destinos são os cinco repositórios de coleção e o próprio portfólio. Para evitar PRs duplicados, o sincronizador reconhece conteúdo igual em PR aberto e atualiza PRs de sincronização existentes.
 
