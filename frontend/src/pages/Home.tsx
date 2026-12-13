@@ -121,7 +121,10 @@ export default function Home() {
       <section
         className="section container"
         id="projetos"
-            <div className="github-collections" id="colecoes">
+        tabIndex={-1}
+        aria-labelledby="projects-title"
+      >
+        <div className="github-collections" id="colecoes">
           <div className="github-collections-heading">
             <div>
               <p className="eyebrow">{pick(b('NO GITHUB', 'ON GITHUB'))}</p>
@@ -232,10 +235,6 @@ export default function Home() {
               );
             })}
           </div>
-        </div>
-              </a>
-            ))}
-          </nav>
         </div>
         <div className="section-heading">
           <div>
