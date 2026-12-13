@@ -27,11 +27,11 @@ No repositório `portfolio-PHnsilva`, configure:
 | --- | --- |
 | Variável | `ATLAS_READ_APP_ID` |
 | Variável | `COLLECTION_WRITE_APP_ID` |
-| Segredo | `CATALOG_SOURCE_REPOSITORY` |
+| Segredo | `CATALOG_REPOSITORY_NAME` |
 | Segredo | `ATLAS_READ_APP_PRIVATE_KEY` |
 | Segredo | `COLLECTION_WRITE_APP_PRIVATE_KEY` |
 
-Os IDs são valores de configuração; as chaves privadas e o identificador do catálogo ficam somente nos segredos do GitHub. Não os armazene no código, no catálogo público ou em mensagens.
+Os IDs são valores de configuração; as chaves privadas e o nome do repositório do catálogo ficam somente nos segredos do GitHub. Não os armazene no código, no catálogo público ou em mensagens.
 
 As alterações de catálogo e do workflow precisam estar integradas nas respectivas branches padrão antes da ativação. Depois, execute o workflow manualmente e confira os PRs produzidos antes de integrar qualquer um.
 
