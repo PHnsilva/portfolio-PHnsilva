@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
+import { publicCollections } from '../data/collections.generated';
 import { technologies } from '../data/technologies';
 import { bilingual as b, useI18n } from '../i18n/context';
 import ProjectCard from '../components/ProjectCard';
@@ -136,11 +137,11 @@ export default function Home() {
             aria-label={pick(b('Coleções de projetos no GitHub', 'Project collections on GitHub'))}
           >
             {[
-              { href: 'https://github.com/PHnsilva/Aplicacoes', icon: '🧩', name: b('Aplicações', 'Applications') },
-              { href: 'https://github.com/PHnsilva/Servicos-e-Integracoes', icon: '🔌', name: b('Serviços e Integrações', 'Services & Integrations') },
-              { href: 'https://github.com/PHnsilva/Ferramentas', icon: '🧰', name: b('Ferramentas', 'Tools') },
-              { href: 'https://github.com/PHnsilva/IA-Aplicada', icon: '🤖', name: b('IA Aplicada', 'Applied AI') },
-              { href: 'https://github.com/PHnsilva/Jogos', icon: '🎮', name: b('Jogos', 'Games') },
+              ...publicCollections.map((collection) => ({
+                href: collection.url,
+                icon: collection.icon,
+                name: b(collection.name, collection.nameEn),
+              })),
               { href: 'https://github.com/PHnsilva/Triangulum', icon: '📐', name: b('Triangulum', 'Triangulum') },
             ].map((collection) => (
               <a
@@ -155,6 +156,86 @@ export default function Home() {
               </a>
             ))}
           </nav>
+          <div
+            className="github-catalog-grid"
+            role="group"
+            aria-label={pick(b('Projetos organizados por categoria e subseção', 'Projects by category and subsection'))}
+          >
+            {publicCollections.map((collection) => {
+              const projectCount = collection.subcategories.reduce(
+                (total, subsection) => total + subsection.projects.length,
+                0,
+              );
+              return (
+                <details className="github-catalog-category" key={collection.id}>
+                  <summary>
+                    <span className="github-collection-icon" aria-hidden="true">{collection.icon}</span>
+                    <span className="github-catalog-category-name">
+                      {pick(b(collection.name, collection.nameEn))}
+                    </span>
+                    <span className="github-catalog-count">
+                      {projectCount} {pick(b('projetos', 'projects'))}
+                    </span>
+                    <span className="github-catalog-arrow" aria-hidden="true">⌄</span>
+                  </summary>
+                  <div className="github-catalog-content">
+                    <a
+                      className="github-catalog-source"
+                      href={collection.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {pick(b('Abrir coleção no GitHub', 'Open GitHub collection'))} <span aria-hidden="true">↗</span>
+                    </a>
+                    {collection.subcategories
+                      .filter((subsection) => subsection.projects.length > 0)
+                      .map((subsection) => (
+                        <section className="github-catalog-subsection" key={subsection.id}>
+                          <h4>
+                            <span aria-hidden="true">{subsection.icon}</span>
+                            {pick(b(subsection.name, subsection.nameEn))}
+                          </h4>
+                          <ul className="github-catalog-projects">
+                            {subsection.projects.map((project) => (
+                              <li key={project.repository}>
+                                <div className="github-catalog-project-heading">
+                                  <a
+                                    href={project.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <span aria-hidden="true">{project.icon}</span>
+                                    {pick(b(project.name, project.nameEn))}
+                                  </a>
+                                  <a
+                                    className="github-catalog-repo-link"
+                                    href={project.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={pick(b(
+                                      `Abrir repositório ${project.repository} no GitHub`,
+                                      `Open ${project.repository} on GitHub`,
+                                    ))}
+                                  >
+                                    <span aria-hidden="true">↗</span> {project.repository}
+                                  </a>
+                                  <span className="github-catalog-role">
+                                    {project.teamProject
+                                      ? pick(b('Em equipe', 'Team project'))
+                                      : pick(b('Individual', 'Individual'))}
+                                  </span>
+                                </div>
+                                <p>{pick(b(project.summary, project.summaryEn))}</p>
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
+                      ))}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
         </div>
         <div className="section-heading">
           <div>

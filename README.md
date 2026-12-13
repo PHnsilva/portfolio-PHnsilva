@@ -24,6 +24,7 @@ Capturas da reformulação, verificadas no navegador:
 ## Funcionalidades
 
 - Apresentação imediata, com foto, formação e contatos.
+- Navegação pelas cinco coleções públicas do GitHub, com projetos agrupados por categoria e subseção, autoria individual ou em equipe e links para os repositórios.
 - Galeria com filtros por autoria, capturas reais e seis projetos selecionados: APAC Feminina, CalendarMate, Meritum, PsiHub, SlothBridge e SlothSignal.
 - Página de detalhes por projeto, com problema, solução, participação, tecnologias e limitações.
 - Navegação entre páginas e seções, incluindo Tecnologias, com seleção acompanhando a rolagem, foco no destino, menu para celular e rota de página não encontrada.
@@ -120,6 +121,14 @@ O destinatário é definido em `frontend/src/data/profile.ts`. O formulário env
 O [FormSubmit](https://formsubmit.co/documentation) exige confirmação do destinatário antes de encaminhar mensagens. Na primeira submissão de um domínio, abrir o e-mail de ativação e confirmar o formulário. Um endereço local ou domínio de prévia pode solicitar uma ativação própria. Não confundir essa confirmação com sucesso no envio de uma mensagem.
 
 O formulário mantém o texto em caso de falha, interrompe uma tentativa após 15 segundos e oferece o endereço de e-mail como alternativa. Não repete envios automaticamente. O serviço externo processa os dados e informa retenção das submissões por 30 dias em sua documentação. Conferir sua [política de privacidade](https://formsubmit.co/privacy.pdf) antes de alterar o serviço.
+
+## Catálogo público do GitHub
+
+A seção “Explore por coleção” apresenta as cinco coleções públicas e lista seus projetos por categoria e subseção. A autoria individual ou em equipe é identificada separadamente. O catálogo completo não altera a seleção independente dos seis projetos em destaque.
+
+O arquivo `frontend/src/data/collections.generated.ts` é gerado a partir de um catálogo editorial central. O workflow [Sync public catalog](.github/workflows/sync-public-catalog.yml) está preparado para abrir ou atualizar PRs diariamente e sob acionamento manual. Cada mudança continua sujeita à revisão e integração manual.
+
+Para ativar a sincronização, configure as duas GitHub Apps e as variáveis e segredos descritos em [docs/catalog-sync.md](docs/catalog-sync.md). Projetos novos ou alterações de categoria, subseção, nome ou resumo devem ser registrados uma vez no catálogo central. Os pins do perfil GitHub permanecem manuais.
 
 ## Publicação
 

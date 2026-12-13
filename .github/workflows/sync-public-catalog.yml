@@ -1,0 +1,52 @@
+name: Sync public catalog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 4 * * *'
+      timezone: "America/Sao_Paulo"
+    - cron: '30 16 * * *'
+      timezone: "America/Sao_Paulo"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the portfolio
+        uses: actions/checkout@v7
+
+      - name: Create read-only catalog token
+        id: atlas-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.ATLAS_READ_APP_ID }}
+          private-key: ${{ secrets.ATLAS_READ_APP_PRIVATE_KEY }}
+          owner: PHnsilva
+          repositories: ${{ secrets.CATALOG_REPOSITORY_NAME }}
+          permission-contents: read
+
+      - name: Create publication token
+        id: publication-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.COLLECTION_WRITE_APP_ID }}
+          private-key: ${{ secrets.COLLECTION_WRITE_APP_PRIVATE_KEY }}
+          owner: PHnsilva
+          repositories: Aplicacoes,Servicos-e-Integracoes,Ferramentas,IA-Aplicada,Jogos,portfolio-PHnsilva
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Generate collection updates and open review pull requests
+        env:
+          ATLAS_READ_TOKEN: ${{ steps.atlas-token.outputs.token }}
+          CATALOG_REPOSITORY_NAME: ${{ secrets.CATALOG_REPOSITORY_NAME }}
+          COLLECTION_WRITE_TOKEN: ${{ steps.publication-token.outputs.token }}
+        run: python scripts/sync_public_catalog.py

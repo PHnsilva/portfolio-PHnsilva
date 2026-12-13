@@ -28,7 +28,7 @@ As imagens e seus limites estão registrados em [project-images.md](project-imag
 
 ## Coleções do GitHub
 
-A seção “Explore por coleção” aparece antes dos projetos em destaque e direciona para os cinco repositórios públicos de categoria e para o acervo de engenharia Triangulum. Os cartões em destaque permanecem como seleção editorial independente das coleções.
+A seção “Explore por coleção” aparece antes dos projetos em destaque. Ela apresenta links para as cinco categorias e para o acervo de engenharia Triangulum; abaixo, cada categoria expande seus projetos públicos agrupados nas subseções editoriais do catálogo. Cada item mostra o nome, o repositório e a participação individual ou em equipe, com resumo localizado em português e inglês. O catálogo não substitui a seleção independente dos seis projetos em destaque. Os dados da coleção são gerados; não devem ser mantidos manualmente no frontend.
 
 ## Referências de apresentação
 
@@ -40,4 +40,4 @@ A direção visual segue as preferências expressas por Pedro: tema escuro, core
 
 ## Manutenção
 
-Conteúdo profissional em `frontend/src/data/profile.ts`, projetos em `projects.ts` e capturas em `projectMedia.ts`. Conferir evidências de cada projeto antes de alterar autoria, status ou atribuir resultados. A publicação usa a branch `master` e exige verificações concluídas e conferência do site público.
+Conteúdo profissional em `frontend/src/data/profile.ts`, projetos em `projects.ts`, catálogo de coleções em `collections.generated.ts` e capturas em `projectMedia.ts`. O catálogo de coleções é gerado pelo sincronizador descrito em [catalog-sync.md](catalog-sync.md); suas mudanças são propostas por PR e nunca integradas automaticamente. Conferir evidências de cada projeto antes de alterar autoria, status ou atribuir resultados. A publicação usa a branch `master` e exige revisão humana e conferência do site público.

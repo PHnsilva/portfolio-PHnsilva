@@ -733,6 +733,138 @@ h2 {
   color: var(--cyan);
   font: 12px var(--mono);
 }
+.github-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.github-catalog-category {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.github-catalog-category[open] {
+  grid-column: 1 / -1;
+}
+.github-catalog-category summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 11px 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.github-catalog-category summary::-webkit-details-marker {
+  display: none;
+}
+.github-catalog-category summary:focus-visible,
+.github-catalog-source:focus-visible,
+.github-catalog-project-heading a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.github-catalog-category summary:hover .github-catalog-category-name,
+.github-catalog-category[open] .github-catalog-category-name {
+  color: var(--cyan);
+}
+.github-catalog-category-name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+.github-catalog-count {
+  margin-left: auto;
+  color: var(--muted);
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+.github-catalog-arrow {
+  color: var(--cyan);
+  font: 15px var(--mono);
+  transition: transform 160ms ease;
+}
+.github-catalog-category[open] .github-catalog-arrow {
+  transform: rotate(180deg);
+}
+.github-catalog-content {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+.github-catalog-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font: 11px var(--mono);
+}
+.github-catalog-source:hover,
+.github-catalog-project-heading a:hover {
+  color: var(--cyan);
+}
+.github-catalog-subsection {
+  margin-top: 20px;
+}
+.github-catalog-subsection h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.github-catalog-projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.github-catalog-projects li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.github-catalog-projects li:last-child {
+  border-bottom: 0;
+}
+.github-catalog-project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.github-catalog-project-heading > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.github-catalog-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font: 10px var(--mono);
+  overflow-wrap: anywhere;
+}
+.github-catalog-role {
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 9px var(--mono);
+}
+.github-catalog-projects p {
+  margin: 7px 0 0 23px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
 .about-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1271,6 +1403,12 @@ h2 {
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 85px;
+  }
+  .github-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .github-catalog-category[open] {
+    grid-column: auto;
   }
   .container {
     width: calc(100% - 40px);
