@@ -7,6 +7,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -39,17 +40,19 @@ def api_path(repository: str, endpoint: str) -> str:
 
 def api(method: str, path: str, token: str, payload: Any = None, missing_ok: bool = False) -> Any:
     body = None if payload is None else json.dumps(payload).encode("utf-8")
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "RepoAtlas-public-catalog-sync",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(
         f"{API}{path}",
         data=body,
         method=method,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "Content-Type": "application/json",
-            "User-Agent": "RepoAtlas-public-catalog-sync",
-        },
+        headers=headers,
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
@@ -115,8 +118,10 @@ def validate(catalog: Any) -> tuple[list[dict[str, Any]], dict[str, dict[str, An
         if category.get("catalog_repository") != COLLECTIONS[key]:
             raise SyncError("A category points to an unexpected collection.")
         if not all(isinstance(category.get(field), str) and category[field].strip()
-                   for field in ("name", "name_en", "icon")) or not github_url(category.get("url")):
+                   for field in ("name", "name_en", "icon")):
             raise SyncError("A category is missing public display metadata.")
+        if category.get("url") != f"https://github.com/{COLLECTIONS[key]}":
+            raise SyncError("A category URL does not match its collection repository.")
         subsections = category.get("subcategories")
         if not isinstance(subsections, list) or not subsections:
             raise SyncError("A category must define its subsections.")
@@ -148,6 +153,8 @@ def validate(catalog: Any) -> tuple[list[dict[str, Any]], dict[str, dict[str, An
         if item.get("visibility") != "public":
             raise SyncError(f"Catalog entry {index} is not confirmed public; nothing was published.")
         repository = item["repository"]
+        if re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository) is None:
+            raise SyncError(f"Catalog entry {index} has an invalid repository identifier.")
         if repository in seen:
             raise SyncError("The catalog contains duplicate repository entries.")
         seen.add(repository)
@@ -285,8 +292,7 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
     if not isinstance(base, str) or not base:
         raise SyncError("A destination has no default branch.")
     current = file(repository, path, base, token)
-    if current is not None and current["content"] == content:
-        return "up to date"
+    current_matches = current is not None and current["content"] == content
 
     sync_pr = None
     for pull in pulls(repository, base, token):
@@ -299,6 +305,12 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
             return "already proposed"
         if branch.startswith(BRANCH_PREFIX) and sync_pr is None:
             sync_pr = pull
+
+    if current_matches:
+        if sync_pr is not None:
+            write_file(repository, path, sync_pr["head"]["ref"], content, token)
+            return "cleared obsolete sync PR"
+        return "up to date"
     if sync_pr is not None:
         write_file(repository, path, sync_pr["head"]["ref"], content, token)
         return "updated existing sync PR"
@@ -306,12 +318,14 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
     digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
     branch = f"{BRANCH_PREFIX}{digest}"
     ref = urllib.parse.quote(f"heads/{branch}", safe="/")
-    if api("GET", api_path(repository, f"/git/ref/{ref}"), token, missing_ok=True):
-        branch += "-" + os.environ.get("GITHUB_RUN_ID", "manual")
+    exists = api("GET", api_path(repository, f"/git/ref/{ref}"), token, missing_ok=True)
+    if exists is not None:
+        attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "1")
+        branch += "-" + os.environ.get("GITHUB_RUN_ID", "manual") + "-" + attempt
     create_branch(repository, branch, base, token)
     write_file(repository, path, branch, content, token)
     body = (
-        f"{MARKER}\n\nAtualiza **{label}** com os dados públicos validados do RepoAtlas.\n\n"
+        f"{MARKER}\n\nAtualiza **{label}** com os dados públicos validados do catálogo central.\n\n"
         f"- Arquivo gerado: {path}.\n"
         "- A alteração fica em PR para revisão e não integra automaticamente.\n"
         f"- Referência: {issue}."
@@ -323,6 +337,20 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
         "body": body,
     })
     return "opened PR"
+
+
+def verify_public_sources(projects: list[dict[str, Any]]) -> None:
+    for index, project in enumerate(projects, 1):
+        repository = project["repository"]
+        result = api("GET", api_path(repository, ""), "", missing_ok=True)
+        if (
+            not isinstance(result, dict)
+            or result.get("private") is not False
+            or str(result.get("full_name", "")).casefold() != repository.casefold()
+        ):
+            raise SyncError(
+                f"Catalog entry {index} is not currently verifiable as a public GitHub repository."
+            )
 
 
 def run() -> None:
@@ -342,6 +370,7 @@ def run() -> None:
     except json.JSONDecodeError:
         raise SyncError("The central catalog is not valid JSON.") from None
     projects, categories = validate(catalog)
+    verify_public_sources(projects)
 
     outputs = [
         (target, "README.md", render_readme(categories[key], projects), categories[key]["name"])
