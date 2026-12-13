@@ -267,6 +267,19 @@ def pulls(repository: str, base: str, token: str) -> list[dict[str, Any]]:
     return result
 
 
+def pull_changes_path(repository: str, pull_number: int, path: str, token: str) -> bool:
+    for page in range(1, 11):
+        query = urllib.parse.urlencode({"per_page": 100, "page": page})
+        result = api("GET", api_path(repository, f"/pulls/{pull_number}/files?{query}"), token)
+        if not isinstance(result, list):
+            raise SyncError("Pull request changes could not be verified.")
+        if any(isinstance(item, dict) and item.get("filename") == path for item in result):
+            return True
+        if len(result) < 100:
+            return False
+    raise SyncError("A pull request has too many changed files to verify the generated output.")
+
+
 def same_generated_output(path: str, current: dict[str, str] | None, expected: str) -> bool:
     if current is None:
         return False
@@ -336,14 +349,24 @@ def sync_target(repository: str, path: str, content: str, label: str, issue: str
             continue
         candidate = file(repository, path, branch, token)
         if same_generated_output(path, candidate, content):
-            return "already proposed"
+            pull_number = pull.get("number")
+            if isinstance(pull_number, bool) or not isinstance(pull_number, int):
+                raise SyncError("An open pull request has an invalid identifier.")
+            if pull_changes_path(repository, pull_number, path, token):
+                return "already proposed"
+            if branch.startswith(BRANCH_PREFIX):
+                api("PATCH", api_path(repository, f"/pulls/{pull_number}"), token, {"state": "closed"})
+                continue
         if branch.startswith(BRANCH_PREFIX) and sync_pr is None:
             sync_pr = pull
 
     if current_matches:
         if sync_pr is not None:
-            write_file(repository, path, sync_pr["head"]["ref"], content, token)
-            return "cleared obsolete sync PR"
+            pull_number = sync_pr.get("number")
+            if isinstance(pull_number, bool) or not isinstance(pull_number, int):
+                raise SyncError("An obsolete synchronization pull request has an invalid identifier.")
+            api("PATCH", api_path(repository, f"/pulls/{pull_number}"), token, {"state": "closed"})
+            return "closed obsolete sync PR"
         return "up to date"
     if sync_pr is not None:
         write_file(repository, path, sync_pr["head"]["ref"], content, token)
