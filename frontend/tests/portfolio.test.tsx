@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../src/App';
 import { I18nProvider } from '../src/i18n/I18nProvider';
@@ -13,6 +13,19 @@ function mount(path = '/') {
   );
 }
 describe('Portfolio visitor journeys', () => {
+  it('separates public app links, technologies and contributions in catalog entries', () => {
+    mount();
+    const link = document.querySelector('a[href="https://calendar-mate.vercel.app"]');
+    const entry = link?.closest('li');
+    expect(entry?.textContent).toContain('Tecnologias do projeto');
+    expect(entry?.textContent).toContain('Google Calendar');
+    expect(entry?.textContent).not.toContain('Minha contribuição');
+    expect(entry?.querySelector('a[href="https://github.com/PHnsilva/CalendarMate"]')).toBeTruthy();
+    const teamEntry = document
+      .querySelector('a[href="https://github.com/PHnsilva/Meritum"]')
+      ?.closest('li');
+    expect(teamEntry?.textContent).toContain('Minha contribuição');
+  });
   it('shows the profile and six projects immediately, with one main and one h1', () => {
     mount();
     expect(screen.getAllByRole('main')).toHaveLength(1);
@@ -57,7 +70,8 @@ describe('Portfolio visitor journeys', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('portfolio.lang')).toBe('en');
     await user.click(screen.getByRole('link', { name: 'Explore SlothBridge' }));
-    expect(screen.getByRole('heading', { name: 'My contribution' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'The approach' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'My contribution' })).toBeNull();
     view.unmount();
     mount('/projetos/meritum');
     expect(screen.getByRole('heading', { name: 'The problem' })).toBeTruthy();
@@ -116,6 +130,17 @@ describe('Portfolio visitor journeys', () => {
     expect(screen.queryByRole('link', { name: 'Conhecer CalendarMate' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Todos' }));
     expect(document.querySelectorAll('.project-card')).toHaveLength(6);
+  });
+  it('filters collections by participation and academic context together', async () => {
+    const user = userEvent.setup();
+    const { container } = mount();
+    const filters = screen.getByRole('group', { name: 'Filtrar coleções' });
+    await user.click(within(filters).getByRole('button', { name: 'Filtrar coleções: Em equipe' }));
+    await user.click(within(filters).getByRole('button', { name: 'Acadêmicos' }));
+    const entries = [...container.querySelectorAll('.github-catalog-projects li')];
+    expect(entries.some((entry) => entry.textContent?.includes('Meritum'))).toBe(true);
+    expect(entries.every((entry) => entry.textContent?.includes('Em equipe'))).toBe(true);
+    expect(entries.every((entry) => entry.textContent?.includes('Acadêmico'))).toBe(true);
   });
   it('provides real contact links and protects external browsing', () => {
     mount();

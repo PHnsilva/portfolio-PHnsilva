@@ -34,13 +34,10 @@ export default function ProjectCard({ project }: { project: Project }) {
           className="project-details-link"
           to={`/projetos/${project.slug}`}
           aria-label={pick(
-            b(
-              `Saiba mais sobre ${project.title}: projeto e minha contribuição`,
-              `Learn more about ${project.title}: project and my contribution`,
-            ),
+            b(`Saiba mais sobre ${project.title}`, `Learn more about ${project.title}`),
           )}
         >
-          <span>{pick(b('Projeto e minha contribuição', 'Project and my contribution'))}</span>
+          <span>{pick(b('Conhecer projeto', 'Explore project'))}</span>
           <span aria-hidden="true">→</span>
         </Link>
       </div>

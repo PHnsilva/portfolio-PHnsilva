@@ -1,7 +1,12 @@
-name: Sync public catalog
+name: Sync public collections
 
 on:
   workflow_dispatch:
+    inputs:
+      validation_delay:
+        description: 'Aguardar 60 segundos antes da validação'
+        type: boolean
+        default: false
   schedule:
     - cron: '30 4 * * *'
       timezone: "America/Sao_Paulo"
@@ -9,44 +14,46 @@ on:
       timezone: "America/Sao_Paulo"
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
-  group: public-catalog-sync
+  group: public-collections-sync
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out the portfolio
-        uses: actions/checkout@v7
-
-      - name: Create read-only catalog token
-        id: atlas-token
-        uses: actions/create-github-app-token@v3
+      - uses: actions/checkout@v7
+      - name: Wait for the requested validation delay
+        if: github.event_name == 'workflow_dispatch' && inputs.validation_delay
+        run: sleep 60
+      - uses: actions/setup-node@v7
         with:
-          app-id: ${{ vars.ATLAS_READ_APP_ID }}
-          private-key: ${{ secrets.ATLAS_READ_APP_PRIVATE_KEY }}
-          owner: PHnsilva
-          repositories: ${{ secrets.CATALOG_REPOSITORY_NAME }}
-          permission-contents: read
-
-      - name: Create publication token
-        id: publication-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ vars.COLLECTION_WRITE_APP_ID }}
-          private-key: ${{ secrets.COLLECTION_WRITE_APP_PRIVATE_KEY }}
-          owner: PHnsilva
-          repositories: Aplicacoes,Servicos-e-Integracoes,Ferramentas,IA-Aplicada,Jogos,portfolio-PHnsilva
-          permission-contents: write
-          permission-pull-requests: write
-
-      - name: Generate collection updates and open review pull requests
+          node-version: 24
+      - name: Validate synchronization
+        run: node --test scripts/tests/*.test.mjs
+      - name: Read public collections
+        id: generate
         env:
-          ATLAS_READ_TOKEN: ${{ steps.atlas-token.outputs.token }}
-          CATALOG_REPOSITORY_NAME: ${{ secrets.CATALOG_REPOSITORY_NAME }}
-          COLLECTION_WRITE_TOKEN: ${{ steps.publication-token.outputs.token }}
-        run: python scripts/sync_public_catalog.py
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/sync-public-collections.mjs --output frontend/src/data/collections.generated.ts
+          if git diff --quiet -- frontend/src/data/collections.generated.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build generated portfolio
+        if: steps.generate.outputs.changed == 'true'
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Propose portfolio changes
+        if: steps.generate.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/propose-public-collections.sh

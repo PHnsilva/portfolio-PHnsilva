@@ -716,7 +716,9 @@ h2 {
   background: var(--bg);
   color: var(--ink);
   font-size: 13px;
-  transition: border-color 160ms ease, color 160ms ease;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
 }
 .github-collections-grid a:hover {
   border-color: var(--cyan);
@@ -864,6 +866,22 @@ h2 {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
+}
+.github-catalog-details dl {
+  margin: 5px 0 0 23px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.github-catalog-details dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.github-catalog-details dt {
+  font-weight: 600;
+}
+.github-catalog-details dd {
+  margin: 0;
 }
 .about-section {
   display: grid;
