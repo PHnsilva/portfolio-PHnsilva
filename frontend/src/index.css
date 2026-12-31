@@ -2178,6 +2178,20 @@ h2 {
   outline-offset: 3px;
 }
 @media (max-width: 600px) {
+  .catalog-nav,
+  .public-catalog .project-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-nav a {
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+  .public-catalog .project-filters button {
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 600px) {
   .github-collections {
     padding: 18px;
   }
