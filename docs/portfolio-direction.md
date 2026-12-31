@@ -13,22 +13,13 @@ O portfólio é uma vitrine do trabalho de Pedro, sem chamada para contratação
 
 ## Vitrine
 
-Seis projetos com captura real, resumo curto e até três tecnologias no cartão. Os filtros separam projetos pessoais e em equipe. A autoria e o status detalhado são preservados nas páginas de cada projeto.
+A página inicial organiza os projetos públicos nas cinco coleções e nas respectivas subseções. A navegação leva diretamente a cada coleção. Cada projeto apresenta o link do repositório, uma descrição e, quando disponíveis, o acesso à aplicação e as tecnologias com suas funções. Projetos em equipe podem apresentar a contribuição de Pedro. Os filtros de participação e contexto acadêmico são independentes.
 
-| Projeto       | Razão da seleção                                                   |
-| ------------- | ------------------------------------------------------------------ |
-| APAC Feminina | Domínio real, estoque farmacêutico e desenvolvimento em equipe     |
-| CalendarMate  | Aplicação pessoal com agendamentos e integrações                   |
-| Meritum       | Autenticação, persistência e testes de API em um projeto acadêmico |
-| PsiHub        | Aplicação web/mobile, qualidade e trabalho em equipe               |
-| SlothBridge   | API reutilizável, isolamento de dados e sincronização de marketplaces |
-| SlothSignal   | Serviço reutilizável de notificações Web Push                      |
-
-As imagens e seus limites estão registrados em [project-images.md](project-images.md). Capturas de login mostram a interface de acesso, não comprovam a operação de funcionalidades internas. Dados clínicos e sessões autenticadas não são incluídos.
+As páginas de detalhes existentes preservam os casos de estudo e suas imagens. Os limites das imagens estão registrados em [project-images.md](project-images.md). Capturas de login mostram a interface de acesso, não comprovam a operação de funcionalidades internas. Dados clínicos e sessões autenticadas não são incluídos.
 
 ## Coleções do GitHub
 
-A seção “Explore por coleção” aparece antes dos projetos em destaque. Ela apresenta links para as cinco categorias e para o acervo de engenharia Triangulum; abaixo, cada categoria expande seus projetos públicos agrupados nas subseções editoriais do catálogo. Cada item mostra o nome, o repositório e a participação individual ou em equipe, com resumo localizado em português e inglês. O catálogo não substitui a seleção independente dos seis projetos em destaque. Os dados da coleção são gerados; não devem ser mantidos manualmente no frontend.
+As coleções são exibidas como seções abertas. O acervo de engenharia Triangulum tem um link próprio. Os dados são gerados pelo sincronizador descrito em [catalog-sync.md](catalog-sync.md) e não devem ser mantidos manualmente no frontend.
 
 ## Referências de apresentação
 

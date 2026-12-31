@@ -12,7 +12,7 @@ As descrições apresentam o problema, a solução e o motivo do fluxo em lingua
 
 ## Execução
 
-O workflow consulta as branches padrão de Aplicacoes, Servicos-e-Integracoes, Ferramentas, IA-Aplicada e Jogos às 04h30 e 16h30 de America/Sao_Paulo. Também aceita execução manual. A geração não usa IA nem RepoAtlas.
+O workflow possui dois modos de execução manual. `validation` verifica o catálogo já versionado, os testes e a compilação sem consultar as versões atuais dos cinco repositórios ou abrir PRs. `sync` consulta as branches padrão de Aplicacoes, Servicos-e-Integracoes, Ferramentas, IA-Aplicada e Jogos. A geração não usa IA nem RepoAtlas. A programação diária fica desativada nesta versão até a validação da apresentação e a autorização de Pedro.
 
 O script valida os cinco arquivos e confirma a visibilidade de cada origem antes de gerar frontend/src/data/collections.generated.ts. Falhas interrompem a atualização. Quando o resultado difere da branch padrão, o workflow cria ou atualiza um PR. Não realiza merge. Se o PR existente contiver alterações humanas ou arquivos inesperados, a execução pede revisão.
 
@@ -21,5 +21,7 @@ O token padrão do workflow precisa de contents:write e pull-requests:write no p
 ## Validação local
 
 Execute node --test scripts/tests/*.test.mjs. Para uma prévia sem acesso ao GitHub, execute node scripts/sync-public-collections.mjs --input-dir DIRETORIO --output ARQUIVO. O diretório deve conter uma pasta por repositório de coleção com catalog.json. A prévia local não confirma visibilidade no GitHub.
+
+Execute `node scripts/validate-portfolio-snapshot.mjs` para conferir o contrato e a geração determinística do conteúdo versionado. Esse comando não altera arquivos nem consulta serviços externos.
 
 A sincronização só pode funcionar depois que os cinco arquivos estiverem integrados nas respectivas branches padrão.

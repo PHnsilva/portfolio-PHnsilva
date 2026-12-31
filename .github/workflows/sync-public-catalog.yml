@@ -2,24 +2,55 @@ name: Sync public collections
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '30 4 * * *'
-      timezone: "America/Sao_Paulo"
-    - cron: '30 16 * * *'
-      timezone: "America/Sao_Paulo"
+    inputs:
+      mode:
+        description: Validar a apresentação ou sincronizar os catálogos públicos
+        type: choice
+        required: true
+        default: validation
+        options:
+          - validation
+          - sync
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
-  group: public-collections-sync
+  group: public-collections-${{ github.ref }}-${{ inputs.mode }}
   cancel-in-progress: false
 
 jobs:
-  sync:
+  validate:
+    if: inputs.mode == 'validation'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Validate the committed catalog without publishing
+        run: |
+          node scripts/validate-portfolio-snapshot.mjs
+          node --test scripts/tests/*.test.mjs
+      - name: Validate the portfolio
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run format:check
+          npm test
+          npm run build
+
+  sync:
+    if: inputs.mode == 'sync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

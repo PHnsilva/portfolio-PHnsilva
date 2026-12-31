@@ -58,8 +58,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/CalendarMate",
             "name": "CalendarMate",
             "nameEn": "CalendarMate",
-            "summary": "Prestadores precisam conciliar horários disponíveis com pedidos de clientes. A agenda apresenta a disponibilidade antes da reserva, registra a confirmação e permite consultar ou cancelar o atendimento, ajudando a manter os horários organizados.",
-            "summaryEn": "Service providers need to match available times with customer requests. The calendar shows availability before booking, records confirmations and lets users review or cancel appointments to keep schedules organized.",
+            "summary": "Agenda de serviços locais com disponibilidade e confirmações.",
+            "summaryEn": "Local service scheduling with availability and confirmations.",
             "icon": "📅",
             "teamProject": false,
             "academic": null,
@@ -67,23 +67,23 @@ export const publicCollections = JSON.parse(
             "technologies": [
               {
                 "name": "Java",
-                "role": "Aplica as regras de agendamento no servidor.",
-                "roleEn": "Applies scheduling rules on the server."
+                "role": "Linguagem do serviço",
+                "roleEn": "Service language"
               },
               {
                 "name": "Spring Boot",
-                "role": "Atende as solicitações de agendamento.",
-                "roleEn": "Handles scheduling requests."
+                "role": "API e regras de agendamento",
+                "roleEn": "Scheduling API and rules"
               },
               {
                 "name": "React",
-                "role": "Exibe a agenda e os formulários no navegador.",
-                "roleEn": "Displays the calendar and forms in the browser."
+                "role": "Interface web",
+                "roleEn": "Web interface"
               },
               {
                 "name": "Google Calendar",
-                "role": "Sincroniza horários quando configurado.",
-                "roleEn": "Synchronizes appointments when configured."
+                "role": "Integração com calendários",
+                "roleEn": "Calendar integration"
               }
             ],
             "contribution": null,
@@ -102,8 +102,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Meritum",
             "name": "Meritum",
             "nameEn": "Meritum",
-            "summary": "O reconhecimento de mérito estudantil pode ficar disperso entre instituições e professores. O sistema usa uma moeda virtual para registrar distribuições e permite consultar o extrato por perfil, tornando o reconhecimento rastreável.",
-            "summaryEn": "Student recognition can be scattered across institutions and teachers. The system records virtual coin awards and provides role-based transaction histories, making recognition traceable.",
+            "summary": "Sistema de mérito estudantil com moeda virtual.",
+            "summaryEn": "Student merit system using a virtual currency.",
             "icon": "🪙",
             "teamProject": true,
             "academic": true,
@@ -111,61 +111,45 @@ export const publicCollections = JSON.parse(
             "technologies": [
               {
                 "name": "React",
-                "role": "Monta a interface usada no navegador.",
-                "roleEn": "Builds the browser interface."
+                "role": "Interface web",
+                "roleEn": "Web interface"
               },
               {
                 "name": "TypeScript",
-                "role": "Implementa a lógica com tipos definidos.",
-                "roleEn": "Implements logic with static types."
+                "role": "Tipagem do frontend e da API",
+                "roleEn": "Frontend and API typing"
               },
               {
                 "name": "Fastify",
-                "role": "Atende as solicitações da API.",
-                "roleEn": "Handles API requests."
+                "role": "API do sistema",
+                "roleEn": "System API"
               },
               {
                 "name": "Prisma",
-                "role": "Acessa os dados do sistema.",
-                "roleEn": "Accesses application data."
+                "role": "Acesso aos dados",
+                "roleEn": "Data access"
               },
               {
                 "name": "PostgreSQL",
-                "role": "Armazena os dados do sistema.",
-                "roleEn": "Stores application data."
+                "role": "Banco de dados",
+                "roleEn": "Database"
               }
             ],
-            "contribution": "Modelagem de classes, casos de uso e sequências.",
-            "contributionEn": "Class, use-case and sequence modeling."
+            "contribution": "Participo do desenvolvimento acadêmico com Felipe Parreiras e Gabriel Nonato.",
+            "contributionEn": "I participate in this academic project with Felipe Parreiras and Gabriel Nonato."
           },
           {
             "repository": "PHnsilva/ICEIBank",
             "url": "https://github.com/PHnsilva/ICEIBank",
             "name": "ICEIBank",
             "nameEn": "ICEIBank",
-            "summary": "Uma operação bancária precisa permanecer consistente quando envolve agências diferentes. O projeto simula essa comunicação entre três agências e oferece um aplicativo para acompanhar as operações.",
-            "summaryEn": "Banking operations need to remain consistent across different branches. The project simulates communication among three branches and provides an app to follow the operations.",
+            "summary": "Sistema bancário distribuído com três agências e cliente Flutter.",
+            "summaryEn": "Distributed banking system with three branches and a Flutter client.",
             "icon": "🏦",
             "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Python",
-                "role": "Implementa a lógica do serviço.",
-                "roleEn": "Implements service logic."
-              },
-              {
-                "name": "FastAPI",
-                "role": "Disponibiliza a API HTTP.",
-                "roleEn": "Provides the HTTP API."
-              },
-              {
-                "name": "Flutter",
-                "role": "Monta a interface do aplicativo.",
-                "roleEn": "Builds the application interface."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           },
@@ -174,70 +158,28 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/VrummAutomoveis",
             "name": "VrummAutomoveis",
             "nameEn": "Vrumm Automóveis",
-            "summary": "Solicitações de aluguel e financiamento envolvem clientes, empresas e bancos. O sistema reúne os pedidos e permite que cada participante acompanhe a análise e as etapas financeiras correspondentes.",
-            "summaryEn": "Rental and financing requests involve customers, companies and banks. The system brings requests together so each participant can follow the review and relevant financial steps.",
+            "summary": "Sistema web para solicitações e acompanhamento de aluguel ou financiamento de veículos.",
+            "summaryEn": "Web system for vehicle rental or financing requests and tracking.",
             "icon": "🚘",
             "teamProject": true,
             "academic": true,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Java",
-                "role": "Implementa a lógica do servidor.",
-                "roleEn": "Implements server logic."
-              },
-              {
-                "name": "Micronaut",
-                "role": "Organiza o servidor web e a API.",
-                "roleEn": "Organizes the web server and API."
-              },
-              {
-                "name": "Thymeleaf",
-                "role": "Renderiza as páginas no servidor.",
-                "roleEn": "Renders pages on the server."
-              },
-              {
-                "name": "PostgreSQL",
-                "role": "Armazena os dados do sistema.",
-                "roleEn": "Stores application data."
-              }
-            ],
-            "contribution": "Fluxo financeiro dos pedidos e melhorias na interface.",
-            "contributionEn": "Order financial flow and interface improvements."
+            "technologies": [],
+            "contribution": null,
+            "contributionEn": null
           },
           {
             "repository": "PHnsilva/RegistryLab-EF",
             "url": "https://github.com/PHnsilva/RegistryLab-EF",
             "name": "RegistryLab-EF",
             "nameEn": "RegistryLab-EF",
-            "summary": "O exercício demonstra como manter um cadastro de usuários. A API permite criar, consultar, alterar e excluir registros, usando armazenamento temporário para testar as operações sem configurar um banco externo.",
-            "summaryEn": "This exercise demonstrates user registration management. The API creates, reads, updates and deletes records using temporary storage, so operations can be tested without configuring an external database.",
+            "summary": "API acadêmica de cadastro de usuários com ASP.NET Core e EF Core InMemory.",
+            "summaryEn": "Academic user registration API built with ASP.NET Core and EF Core InMemory.",
             "icon": "🏷️",
             "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "C#",
-                "role": "Implementa a lógica da API.",
-                "roleEn": "Implements API logic."
-              },
-              {
-                "name": "ASP.NET Core",
-                "role": "Disponibiliza a API de cadastro.",
-                "roleEn": "Provides the registration API."
-              },
-              {
-                "name": "Entity Framework Core",
-                "role": "Faz o acesso aos dados.",
-                "roleEn": "Handles data access."
-              },
-              {
-                "name": "InMemory",
-                "role": "Mantém os dados temporários em memória.",
-                "roleEn": "Keeps temporary data in memory."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           },
@@ -246,29 +188,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/RegistryLab-Mongo",
             "name": "RegistryLab-Mongo",
             "nameEn": "RegistryLab-Mongo",
-            "summary": "O exercício organiza o cadastro de usuários em uma interface de integração. Ela permite criar, consultar, alterar e excluir registros, mantendo os dados disponíveis para consultas posteriores.",
-            "summaryEn": "This exercise organizes user registration behind an integration interface. It supports creating, reading, updating and deleting records, keeping data available for later queries.",
+            "summary": "API acadêmica de cadastro de usuários com ASP.NET Core e MongoDB.",
+            "summaryEn": "Academic user registration API built with ASP.NET Core and MongoDB.",
             "icon": "🍃",
             "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "C#",
-                "role": "Implementa a lógica da API.",
-                "roleEn": "Implements API logic."
-              },
-              {
-                "name": "ASP.NET Core",
-                "role": "Disponibiliza a API de cadastro.",
-                "roleEn": "Provides the registration API."
-              },
-              {
-                "name": "MongoDB",
-                "role": "Armazena os cadastros.",
-                "roleEn": "Stores registration records."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           },
@@ -277,8 +203,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/nubo-scheduling-system",
             "name": "nubo-scheduling-system",
             "nameEn": "Nubo",
-            "summary": "A contratação de serviços locais costuma ficar espalhada em conversas e mensagens. O projeto acadêmico modela uma plataforma para reunir solicitações, propostas e horários, registrando as etapas do atendimento.",
-            "summaryEn": "Local service hiring is often scattered across conversations and messages. This academic design brings requests, proposals and appointments together and records the stages of each service.",
+            "summary": "Modelagem acadêmica de uma plataforma de contratação e agendamento de serviços locais.",
+            "summaryEn": "Academic model for a local service booking and scheduling platform.",
             "icon": "🗓️",
             "teamProject": false,
             "academic": true,
@@ -292,50 +218,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/GpNonato/sistema-gestao-olimpiadas",
             "name": "sistema-gestao-olimpiadas",
             "nameEn": "Olympics Management System",
-            "summary": "Organizar competições exige coordenar inscrições, locais e resultados. A modelagem acadêmica descreve como essas informações se relacionam para orientar a construção do sistema.",
-            "summaryEn": "Organizing competitions requires coordinating entries, venues and results. This academic design describes how the information fits together to guide system development.",
+            "summary": "Modelagem UML de competições, inscrições, locais e resultados olímpicos.",
+            "summaryEn": "UML model of Olympic competitions, registrations, venues and results.",
             "icon": "📐",
             "teamProject": true,
-            "academic": null,
-            "liveUrl": null,
-            "technologies": [
-              {
-                "name": "PlantUML",
-                "role": "Representa os modelos e diagramas.",
-                "roleEn": "Represents models and diagrams."
-              }
-            ],
-            "contribution": "Diagramas de classes, componentes, implantação e sequência.",
-            "contributionEn": "Class, component, deployment and sequence diagrams."
-          },
-          {
-            "repository": "PHnsilva/DistributedSystemsLab",
-            "url": "https://github.com/PHnsilva/DistributedSystemsLab",
-            "name": "DistributedSystemsLab",
-            "nameEn": "DistributedSystemsLab",
-            "summary": "Aplicações distribuídas precisam trocar mensagens mesmo quando executam em ambientes diferentes. Os laboratórios demonstram essa comunicação na prática e permitem comparar comportamentos de rede.",
-            "summaryEn": "Distributed applications need to exchange messages across different environments. The labs demonstrate that communication in practice and allow network behavior to be compared.",
-            "icon": "🖧",
-            "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Java",
-                "role": "Implementa a lógica do servidor.",
-                "roleEn": "Implements server logic."
-              },
-              {
-                "name": "Python",
-                "role": "Implementa a lógica do serviço.",
-                "roleEn": "Implements service logic."
-              },
-              {
-                "name": "gRPC",
-                "role": "Permite a comunicação entre aplicações.",
-                "roleEn": "Enables communication between applications."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           }
@@ -352,8 +241,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Payday",
             "name": "Payday",
             "nameEn": "Payday",
-            "summary": "Acompanhar saldos, faturas e movimentações em locais diferentes dificulta a organização financeira. A ferramenta consulta dados do PicPay para apoiar esse acompanhamento local, sem apresentar movimentações automáticas como disponíveis.",
-            "summaryEn": "Tracking balances, bills and transactions in different places complicates financial organization. The tool reads PicPay data for local monitoring, without claiming automatic transfers or payments are available.",
+            "summary": "Aplicação local para consultar dados PicPay e acompanhar o fluxo financeiro.",
+            "summaryEn": "Local application for consulting PicPay data and tracking financial flows.",
             "icon": "💸",
             "teamProject": false,
             "academic": null,
@@ -384,8 +273,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/SlothBridge",
             "name": "SlothBridge",
             "nameEn": "SlothBridge",
-            "summary": "Lojas que vendem em vários canais precisam reunir pedidos sem misturar dados de clientes diferentes. O serviço centraliza a sincronização por loja e permite ativar cada canal separadamente; os conectores foram testados com respostas simuladas.",
-            "summaryEn": "Stores selling through several channels need to combine orders without mixing different clients’ data. The service synchronizes each store separately and lets users enable channels independently. Connectors were tested with simulated responses.",
+            "summary": "API para integrar marketplaces e sincronizar vendas entre sistemas.",
+            "summaryEn": "API for integrating marketplaces and synchronizing sales across systems.",
             "icon": "🛍️",
             "teamProject": false,
             "academic": null,
@@ -393,13 +282,28 @@ export const publicCollections = JSON.parse(
             "technologies": [
               {
                 "name": "Python",
-                "role": "Implementa a lógica do serviço.",
-                "roleEn": "Implements service logic."
+                "role": "Linguagem do serviço",
+                "roleEn": "Service language"
               },
               {
                 "name": "FastAPI",
-                "role": "Disponibiliza a API HTTP.",
-                "roleEn": "Provides the HTTP API."
+                "role": "API dos conectores",
+                "roleEn": "Connector API"
+              },
+              {
+                "name": "SQLite",
+                "role": "Fila persistente",
+                "roleEn": "Persistent queue"
+              },
+              {
+                "name": "Docker",
+                "role": "Ambiente de execução",
+                "roleEn": "Runtime environment"
+              },
+              {
+                "name": "Pytest",
+                "role": "Testes automatizados",
+                "roleEn": "Automated tests"
               }
             ],
             "contribution": null,
@@ -410,8 +314,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/SlothSignal",
             "name": "SlothSignal",
             "nameEn": "SlothSignal",
-            "summary": "Aplicações precisam avisar usuários sobre eventos mesmo fora da tela principal. O serviço registra as inscrições autorizadas e encaminha alertas ao navegador, permitindo que diferentes aplicações reutilizem o envio.",
-            "summaryEn": "Applications need to notify users about events even outside the main screen. The service records authorized subscriptions and delivers browser alerts so different applications can reuse notification delivery.",
+            "summary": "Serviço independente de notificações Web Push para aplicações consumidoras.",
+            "summaryEn": "Independent Web Push notification service for consuming applications.",
             "icon": "🔔",
             "teamProject": false,
             "academic": null,
@@ -419,18 +323,23 @@ export const publicCollections = JSON.parse(
             "technologies": [
               {
                 "name": "TypeScript",
-                "role": "Implementa o registro e o envio de alertas.",
-                "roleEn": "Implements alert registration and delivery."
+                "role": "Implementação do serviço",
+                "roleEn": "Service implementation"
               },
               {
                 "name": "Web Push",
-                "role": "Entrega alertas ao navegador.",
-                "roleEn": "Delivers alerts to the browser."
+                "role": "Entrega de notificações",
+                "roleEn": "Notification delivery"
               },
               {
                 "name": "Supabase",
-                "role": "Armazena as inscrições de notificações.",
-                "roleEn": "Stores notification subscriptions."
+                "role": "Armazenamento",
+                "roleEn": "Storage"
+              },
+              {
+                "name": "Vercel",
+                "role": "Hospedagem",
+                "roleEn": "Hosting"
               }
             ],
             "contribution": null,
@@ -441,8 +350,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/SlothGeo",
             "name": "SlothGeo",
             "nameEn": "SlothGeo",
-            "summary": "A medição de terrenos depende de organizar pontos e limites antes de calcular áreas e distâncias. O serviço planejado receberá dados geográficos e usará cálculos geométricos para produzir medidas verificáveis.",
-            "summaryEn": "Land measurement requires organizing points and boundaries before calculating areas and distances. The planned service will receive geographic data and use geometric calculations to produce verifiable measurements.",
+            "summary": "API planejada para análise geométrica de terrenos com ferramentas geoespaciais e o agente de Cálculo.",
+            "summaryEn": "Planned API for land geometry analysis using geospatial tools and the Calculation Agent.",
             "icon": "📐",
             "teamProject": false,
             "academic": null,
@@ -473,29 +382,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Nodiagramn",
             "name": "Nodiagranm",
             "nameEn": "Nodiagranm",
-            "summary": "Diagramas de arquitetura e processos podem consumir tempo quando o desenho precisa ser reorganizado a cada mudança. A ferramenta recebe os elementos e suas relações, organiza o desenho e gera uma imagem para revisão.",
-            "summaryEn": "Architecture and process diagrams can take time when every change requires rearranging the drawing. The tool receives elements and relationships, arranges them and generates an image for review.",
+            "summary": "CLI local que transforma dados estruturados em diagramas PNG de software.",
+            "summaryEn": "Local CLI that turns structured input into software diagram PNGs.",
             "icon": "🗺️",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Node.js",
-                "role": "Executa a ferramenta localmente.",
-                "roleEn": "Runs the tool locally."
-              },
-              {
-                "name": "ELK.js",
-                "role": "Organiza os elementos do diagrama.",
-                "roleEn": "Arranges diagram elements."
-              },
-              {
-                "name": "resvg",
-                "role": "Converte o desenho em PNG.",
-                "roleEn": "Converts the drawing to PNG."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           }
@@ -512,24 +405,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Draftus",
             "name": "Draftus",
             "nameEn": "Draftus",
-            "summary": "Planos de trabalho podem ficar dispersos entre repositórios e organizações. A ferramenta planejada organizará tarefas em quadros a partir de planos revisados, facilitando o acompanhamento das entregas.",
-            "summaryEn": "Work plans can be scattered across repositories and organizations. The planned tool will organize tasks into boards from reviewed plans to make delivery easier to track.",
+            "summary": "Organiza GitHub Projects entre repositórios e organizações.",
+            "summaryEn": "Organizes GitHub Projects across repositories and organizations.",
             "icon": "📋",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Node.js",
-                "role": "Executa a ferramenta local.",
-                "roleEn": "Runs the local tool."
-              },
-              {
-                "name": "API do GitHub",
-                "role": "Cria e organiza os quadros e tarefas.",
-                "roleEn": "Creates and organizes boards and tasks."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           }
@@ -546,8 +428,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Dodocx",
             "name": "Dodocx",
             "nameEn": "Dodocx",
-            "summary": "A documentação de um projeto pode ficar inconsistente entre diferentes arquivos. A ferramenta planejada ajudará a organizar e revisar o conteúdo para manter as informações claras e alinhadas.",
-            "summaryEn": "Project documentation can become inconsistent across files. The planned tool will help organize and review content so information stays clear and aligned.",
+            "summary": "Estrutura e revisa documentação em Markdown, PDF e outros formatos.",
+            "summaryEn": "Structures and reviews documentation in Markdown, PDF and other formats.",
             "icon": "📚",
             "teamProject": false,
             "academic": null,
@@ -561,8 +443,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Prototypa",
             "name": "Prototypa",
             "nameEn": "Prototypa",
-            "summary": "Requisitos escritos nem sempre deixam claro como uma tela deve funcionar. A ferramenta planejada transformará esses requisitos em esboços de interface que possam ser revisados antes da implementação.",
-            "summaryEn": "Written requirements do not always make screen behavior clear. The planned tool will turn them into interface sketches that can be reviewed before implementation.",
+            "summary": "Transforma requisitos e fluxos em wireframes revisáveis.",
+            "summaryEn": "Turns requirements and user flows into reviewable wireframes.",
             "icon": "🧱",
             "teamProject": false,
             "academic": null,
@@ -584,24 +466,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/MyTools",
             "name": "MyTools",
             "nameEn": "MyTools",
-            "summary": "Ferramentas locais diferentes exigem comandos e preparações próprios. A central reúne as opções e orienta a execução da escolhida, com aprovação do plano antes de mudanças no GitHub.",
-            "summaryEn": "Different local tools require their own commands and setup. The hub brings the options together and guides the selected tool’s use, with plan approval before GitHub changes.",
+            "summary": "Central local para selecionar ferramentas e copiar instruções de uso.",
+            "summaryEn": "Local hub for selecting tools and copying their usage instructions.",
             "icon": "🧰",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "PowerShell",
-                "role": "Instala e inicia as ferramentas no Windows.",
-                "roleEn": "Installs and starts tools on Windows."
-              },
-              {
-                "name": "HTML",
-                "role": "Estrutura a interface local.",
-                "roleEn": "Structures the local interface."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           }
@@ -627,24 +498,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/Sofiee",
             "name": "Sofiee",
             "nameEn": "Sofiee",
-            "summary": "Tarefas pessoais e aplicativos diferentes exigem alternar entre interfaces. O assistente é projetado para receber pedidos por texto ou voz e acionar funções autorizadas, como consultar informações e controlar aplicativos.",
-            "summaryEn": "Personal tasks and different apps require switching between interfaces. The assistant is designed to accept text or voice requests and trigger authorized actions such as looking up information and controlling apps.",
+            "summary": "Planejado: assistente pessoal para conversas por texto e voz e controle de dispositivos e aplicações.",
+            "summaryEn": "Planned personal assistant for text and voice conversations and device and application control.",
             "icon": "✨",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "TypeScript",
-                "role": "Implementa a lógica com tipos definidos.",
-                "roleEn": "Implements logic with static types."
-              },
-              {
-                "name": "Tauri",
-                "role": "Conecta a interface às ações no desktop.",
-                "roleEn": "Connects the interface to desktop actions."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           }
@@ -661,8 +521,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/sofiee-agent-communication",
             "name": "sofiee-agent-communication",
             "nameEn": "Communication Agent",
-            "summary": "Pedidos podem chegar em texto ou voz e exigir respostas em idiomas diferentes. O agente é projetado para compreender a intenção e produzir ou traduzir respostas em português brasileiro e inglês.",
-            "summaryEn": "Requests can arrive as text or speech and require answers in different languages. The agent is designed to understand intent and produce or translate responses in Brazilian Portuguese and English.",
+            "summary": "Agente de comunicação por texto e voz em português brasileiro e inglês.",
+            "summaryEn": "Text and voice communication agent for Brazilian Portuguese and English.",
             "icon": "💬",
             "teamProject": false,
             "academic": null,
@@ -676,8 +536,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/sofiee-agent-calculation",
             "name": "sofiee-agent-calculation",
             "nameEn": "Calculation Agent",
-            "summary": "Sistemas precisam resolver cálculos sem repetir regras matemáticas em cada aplicação. O agente é projetado para receber problemas e retornar resultados numéricos ou simbólicos verificáveis.",
-            "summaryEn": "Systems need calculations without repeating mathematical rules in every application. The agent is designed to receive problems and return verifiable numerical or symbolic results.",
+            "summary": "Agente matemático para fórmulas e resultados numéricos ou simbólicos.",
+            "summaryEn": "Mathematical agent for formulas and numerical or symbolic results.",
             "icon": "🧮",
             "teamProject": false,
             "academic": null,
@@ -691,8 +551,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/sofiee-agent-validation",
             "name": "sofiee-agent-validation",
             "nameEn": "Validation Agent",
-            "summary": "Informações podem ter formato correto e ainda assim estar incorretas. O agente é projetado para avaliar dados e formulários com referências adequadas ao contexto, incluindo a revisão de fontes usadas em buscas.",
-            "summaryEn": "Information can be correctly formatted and still be wrong. The agent is designed to assess data and forms using evidence suited to the context, including reviewing sources used in searches.",
+            "summary": "Agente para validar informações, formulários e dados com evidências adequadas.",
+            "summaryEn": "Agent for validating information, forms and data using appropriate evidence.",
             "icon": "✅",
             "teamProject": false,
             "academic": null,
@@ -706,8 +566,8 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/sofiee-agent-search",
             "name": "sofiee-agent-search",
             "nameEn": "Search Agent",
-            "summary": "Uma busca útil precisa respeitar as condições do pedido, mesmo quando os resultados vêm de fontes diferentes. O agente é projetado para encontrar opções, aplicar os filtros solicitados e ordená-las conforme a preferência informada.",
-            "summaryEn": "A useful search must respect the request even when results come from different sources. The agent is designed to find options, apply the requested filters and sort them by the stated preference.",
+            "summary": "Agente de busca com filtros e ordenação conforme o pedido.",
+            "summaryEn": "Search agent with filters and sorting that follow the user's request.",
             "icon": "🔎",
             "teamProject": false,
             "academic": null,
@@ -729,24 +589,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/SlothEngineer",
             "name": "SlothEngineer",
             "nameEn": "SlothEngineer",
-            "summary": "Tarefas de engenharia exigem conhecimentos diferentes conforme o problema. O agente seleciona especialistas para orientar a execução e a revisão, com foco principal em operações e entrega de software.",
-            "summaryEn": "Engineering tasks require different expertise depending on the problem. The agent selects specialists to guide execution and review, with a primary focus on software operations and delivery.",
+            "summary": "Agente especializado em engenharia de software, com foco principal em DevOps.",
+            "summaryEn": "Software engineering agent focused primarily on DevOps.",
             "icon": "🧑‍💻",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "TypeScript",
-                "role": "Implementa a lógica com tipos definidos.",
-                "roleEn": "Implements logic with static types."
-              },
-              {
-                "name": "Node.js",
-                "role": "Executa a ferramenta localmente.",
-                "roleEn": "Runs the tool locally."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           }
@@ -772,24 +621,13 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/league-of-legends",
             "name": "league-of-legends",
             "nameEn": "League of Legends",
-            "summary": "Consultar informações de campeões em várias páginas dificulta compará-los. O aplicativo reúne a lista, permite buscar por nome e mostra os detalhes de cada campeão.",
-            "summaryEn": "Looking up champions across several pages makes comparison harder. The app brings the list together, supports name searches and displays each champion’s details.",
+            "summary": "Projeto não comercial de League of Legends; a versão atual consulta campeões pela Data Dragon.",
+            "summaryEn": "Non-commercial League of Legends project; the current version reads champion data from Data Dragon.",
             "icon": "⚔️",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Flutter",
-                "role": "Monta a interface do aplicativo.",
-                "roleEn": "Builds the application interface."
-              },
-              {
-                "name": "Data Dragon",
-                "role": "Fornece os dados dos campeões.",
-                "roleEn": "Provides champion data."
-              }
-            ],
+            "technologies": [],
             "contribution": null,
             "contributionEn": null
           },
@@ -798,43 +636,9 @@ export const publicCollections = JSON.parse(
             "url": "https://github.com/PHnsilva/pokedex",
             "name": "pokedex",
             "nameEn": "Pokédex",
-            "summary": "Jogadores precisam consultar informações de Pokémon sem procurar cada espécie separadamente. A aplicação reúne a coleção e apresenta os detalhes de cada Pokémon em uma navegação própria.",
-            "summaryEn": "Players need to look up Pokémon without searching for each species separately. The app brings the collection together and presents each Pokémon’s details in its own navigation.",
+            "summary": "Projeto não comercial de Pokémon; a versão atual é uma Pokédex Flutter com dados da PokéAPI.",
+            "summaryEn": "Non-commercial Pokémon project; the current version is a Flutter Pokédex using PokéAPI data.",
             "icon": "🔴",
-            "teamProject": false,
-            "academic": null,
-            "liveUrl": null,
-            "technologies": [
-              {
-                "name": "Flutter",
-                "role": "Monta a interface do aplicativo.",
-                "roleEn": "Builds the application interface."
-              },
-              {
-                "name": "PokéAPI",
-                "role": "Fornece os dados dos Pokémon.",
-                "roleEn": "Provides Pokémon data."
-              }
-            ],
-            "contribution": null,
-            "contributionEn": null
-          }
-        ]
-      },
-      {
-        "id": "game_research",
-        "name": "Estudos de jogos",
-        "nameEn": "Game studies",
-        "icon": "🔬",
-        "projects": [
-          {
-            "repository": "PHnsilva/BattleMotionLab",
-            "url": "https://github.com/PHnsilva/BattleMotionLab",
-            "name": "BattleMotionLab",
-            "nameEn": "BattleMotionLab",
-            "summary": "Movimentos de combate precisam ser avaliados para que as ações fiquem claras durante o jogo. O estudo explora animações de ataque dos personagens do Cobbleverse e suas possibilidades de melhoria.",
-            "summaryEn": "Combat movements need evaluation so actions remain clear during play. The study explores attack animations for Cobbleverse characters and possible improvements.",
-            "icon": "⚔️",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,

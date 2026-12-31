@@ -2065,6 +2065,118 @@ h2 {
 .form-feedback.error {
   color: #f1b1a0;
 }
+
+.public-catalog .section-heading {
+  margin-bottom: 24px;
+}
+.catalog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.catalog-nav a,
+.catalog-collection-heading > a,
+.catalog-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.catalog-nav a {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 12px;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.catalog-nav a:hover,
+.catalog-projects a:hover,
+.catalog-collection-heading > a:hover {
+  color: var(--accent);
+}
+.public-catalog .project-filters {
+  margin-bottom: 30px;
+}
+.catalog-collection {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 12px;
+  scroll-margin-top: 100px;
+}
+.catalog-collection-heading,
+.catalog-project-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.catalog-collection-heading h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 0;
+}
+.catalog-collection-heading > a,
+.catalog-repo-link {
+  color: var(--cyan);
+  font: 12px var(--mono);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.catalog-subsection {
+  margin: 22px 0 26px;
+}
+.catalog-subsection h4 {
+  color: var(--accent);
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+.catalog-projects {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.catalog-projects > li {
+  padding: 16px 0 16px 16px;
+  border-left: 2px solid var(--line);
+}
+.catalog-projects > li + li {
+  border-top: 1px solid var(--line);
+}
+.catalog-project-heading h5 {
+  font-size: 17px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.catalog-tag {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.catalog-projects p,
+.catalog-project-detail {
+  max-width: 76ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.catalog-project-detail strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+.catalog-project-detail ul {
+  margin: 3px 0 0;
+  padding-left: 18px;
+}
+.catalog-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+.public-catalog a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
 @media (max-width: 600px) {
   .github-collections {
     padding: 18px;
