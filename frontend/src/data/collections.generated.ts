@@ -108,7 +108,33 @@ export const publicCollections = JSON.parse(
             "teamProject": true,
             "academic": true,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "React",
+                "role": "Monta a interface usada no navegador.",
+                "roleEn": "Builds the browser interface."
+              },
+              {
+                "name": "TypeScript",
+                "role": "Implementa a lógica com tipos definidos.",
+                "roleEn": "Implements logic with static types."
+              },
+              {
+                "name": "Fastify",
+                "role": "Atende as solicitações da API.",
+                "roleEn": "Handles API requests."
+              },
+              {
+                "name": "Prisma",
+                "role": "Acessa os dados do sistema.",
+                "roleEn": "Accesses application data."
+              },
+              {
+                "name": "PostgreSQL",
+                "role": "Armazena os dados do sistema.",
+                "roleEn": "Stores application data."
+              }
+            ],
             "contribution": "Modelagem de classes, casos de uso e sequências.",
             "contributionEn": "Class, use-case and sequence modeling."
           },
@@ -123,7 +149,23 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "Python",
+                "role": "Implementa a lógica do serviço.",
+                "roleEn": "Implements service logic."
+              },
+              {
+                "name": "FastAPI",
+                "role": "Disponibiliza a API HTTP.",
+                "roleEn": "Provides the HTTP API."
+              },
+              {
+                "name": "Flutter",
+                "role": "Monta a interface do aplicativo.",
+                "roleEn": "Builds the application interface."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           },
@@ -138,7 +180,28 @@ export const publicCollections = JSON.parse(
             "teamProject": true,
             "academic": true,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "Java",
+                "role": "Implementa a lógica do servidor.",
+                "roleEn": "Implements server logic."
+              },
+              {
+                "name": "Micronaut",
+                "role": "Organiza o servidor web e a API.",
+                "roleEn": "Organizes the web server and API."
+              },
+              {
+                "name": "Thymeleaf",
+                "role": "Renderiza as páginas no servidor.",
+                "roleEn": "Renders pages on the server."
+              },
+              {
+                "name": "PostgreSQL",
+                "role": "Armazena os dados do sistema.",
+                "roleEn": "Stores application data."
+              }
+            ],
             "contribution": "Fluxo financeiro dos pedidos e melhorias na interface.",
             "contributionEn": "Order financial flow and interface improvements."
           },
@@ -153,7 +216,28 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "C#",
+                "role": "Implementa a lógica da API.",
+                "roleEn": "Implements API logic."
+              },
+              {
+                "name": "ASP.NET Core",
+                "role": "Disponibiliza a API de cadastro.",
+                "roleEn": "Provides the registration API."
+              },
+              {
+                "name": "Entity Framework Core",
+                "role": "Faz o acesso aos dados.",
+                "roleEn": "Handles data access."
+              },
+              {
+                "name": "InMemory",
+                "role": "Mantém os dados temporários em memória.",
+                "roleEn": "Keeps temporary data in memory."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           },
@@ -168,7 +252,23 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": true,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "C#",
+                "role": "Implementa a lógica da API.",
+                "roleEn": "Implements API logic."
+              },
+              {
+                "name": "ASP.NET Core",
+                "role": "Disponibiliza a API de cadastro.",
+                "roleEn": "Provides the registration API."
+              },
+              {
+                "name": "MongoDB",
+                "role": "Armazena os cadastros.",
+                "roleEn": "Stores registration records."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           },
@@ -198,9 +298,46 @@ export const publicCollections = JSON.parse(
             "teamProject": true,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "PlantUML",
+                "role": "Representa os modelos e diagramas.",
+                "roleEn": "Represents models and diagrams."
+              }
+            ],
             "contribution": "Diagramas de classes, componentes, implantação e sequência.",
             "contributionEn": "Class, component, deployment and sequence diagrams."
+          },
+          {
+            "repository": "PHnsilva/DistributedSystemsLab",
+            "url": "https://github.com/PHnsilva/DistributedSystemsLab",
+            "name": "DistributedSystemsLab",
+            "nameEn": "DistributedSystemsLab",
+            "summary": "Aplicações distribuídas precisam trocar mensagens mesmo quando executam em ambientes diferentes. Os laboratórios demonstram essa comunicação na prática e permitem comparar comportamentos de rede.",
+            "summaryEn": "Distributed applications need to exchange messages across different environments. The labs demonstrate that communication in practice and allow network behavior to be compared.",
+            "icon": "🖧",
+            "teamProject": false,
+            "academic": true,
+            "liveUrl": null,
+            "technologies": [
+              {
+                "name": "Java",
+                "role": "Implementa a lógica do servidor.",
+                "roleEn": "Implements server logic."
+              },
+              {
+                "name": "Python",
+                "role": "Implementa a lógica do serviço.",
+                "roleEn": "Implements service logic."
+              },
+              {
+                "name": "gRPC",
+                "role": "Permite a comunicação entre aplicações.",
+                "roleEn": "Enables communication between applications."
+              }
+            ],
+            "contribution": null,
+            "contributionEn": null
           }
         ]
       },
@@ -253,7 +390,18 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "Python",
+                "role": "Implementa a lógica do serviço.",
+                "roleEn": "Implements service logic."
+              },
+              {
+                "name": "FastAPI",
+                "role": "Disponibiliza a API HTTP.",
+                "roleEn": "Provides the HTTP API."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           },
@@ -331,7 +479,23 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "Node.js",
+                "role": "Executa a ferramenta localmente.",
+                "roleEn": "Runs the tool locally."
+              },
+              {
+                "name": "ELK.js",
+                "role": "Organiza os elementos do diagrama.",
+                "roleEn": "Arranges diagram elements."
+              },
+              {
+                "name": "resvg",
+                "role": "Converte o desenho em PNG.",
+                "roleEn": "Converts the drawing to PNG."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           }
@@ -354,7 +518,18 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "Node.js",
+                "role": "Executa a ferramenta local.",
+                "roleEn": "Runs the local tool."
+              },
+              {
+                "name": "API do GitHub",
+                "role": "Cria e organiza os quadros e tarefas.",
+                "roleEn": "Creates and organizes boards and tasks."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           }
@@ -415,7 +590,18 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "PowerShell",
+                "role": "Instala e inicia as ferramentas no Windows.",
+                "roleEn": "Installs and starts tools on Windows."
+              },
+              {
+                "name": "HTML",
+                "role": "Estrutura a interface local.",
+                "roleEn": "Structures the local interface."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           }
@@ -447,7 +633,18 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "TypeScript",
+                "role": "Implementa a lógica com tipos definidos.",
+                "roleEn": "Implements logic with static types."
+              },
+              {
+                "name": "Tauri",
+                "role": "Conecta a interface às ações no desktop.",
+                "roleEn": "Connects the interface to desktop actions."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           }
@@ -538,7 +735,18 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "TypeScript",
+                "role": "Implementa a lógica com tipos definidos.",
+                "roleEn": "Implements logic with static types."
+              },
+              {
+                "name": "Node.js",
+                "role": "Executa a ferramenta localmente.",
+                "roleEn": "Runs the tool locally."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           }
@@ -570,7 +778,18 @@ export const publicCollections = JSON.parse(
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
-            "technologies": [],
+            "technologies": [
+              {
+                "name": "Flutter",
+                "role": "Monta a interface do aplicativo.",
+                "roleEn": "Builds the application interface."
+              },
+              {
+                "name": "Data Dragon",
+                "role": "Fornece os dados dos campeões.",
+                "roleEn": "Provides champion data."
+              }
+            ],
             "contribution": null,
             "contributionEn": null
           },
@@ -582,6 +801,40 @@ export const publicCollections = JSON.parse(
             "summary": "Jogadores precisam consultar informações de Pokémon sem procurar cada espécie separadamente. A aplicação reúne a coleção e apresenta os detalhes de cada Pokémon em uma navegação própria.",
             "summaryEn": "Players need to look up Pokémon without searching for each species separately. The app brings the collection together and presents each Pokémon’s details in its own navigation.",
             "icon": "🔴",
+            "teamProject": false,
+            "academic": null,
+            "liveUrl": null,
+            "technologies": [
+              {
+                "name": "Flutter",
+                "role": "Monta a interface do aplicativo.",
+                "roleEn": "Builds the application interface."
+              },
+              {
+                "name": "PokéAPI",
+                "role": "Fornece os dados dos Pokémon.",
+                "roleEn": "Provides Pokémon data."
+              }
+            ],
+            "contribution": null,
+            "contributionEn": null
+          }
+        ]
+      },
+      {
+        "id": "game_research",
+        "name": "Estudos de jogos",
+        "nameEn": "Game studies",
+        "icon": "🔬",
+        "projects": [
+          {
+            "repository": "PHnsilva/BattleMotionLab",
+            "url": "https://github.com/PHnsilva/BattleMotionLab",
+            "name": "BattleMotionLab",
+            "nameEn": "BattleMotionLab",
+            "summary": "Movimentos de combate precisam ser avaliados para que as ações fiquem claras durante o jogo. O estudo explora animações de ataque dos personagens do Cobbleverse e suas possibilidades de melhoria.",
+            "summaryEn": "Combat movements need evaluation so actions remain clear during play. The study explores attack animations for Cobbleverse characters and possible improvements.",
+            "icon": "⚔️",
             "teamProject": false,
             "academic": null,
             "liveUrl": null,
