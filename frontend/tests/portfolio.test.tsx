@@ -14,6 +14,24 @@ function mount(path = '/') {
   );
 }
 describe('Portfolio visitor journeys', () => {
+  it('keeps the selection above all collections when changing the open collection', async () => {
+    const user = userEvent.setup();
+    const { container } = mount();
+    const filters = screen.getByRole('group', { name: 'Filtrar coleções' });
+    const collections = [...container.querySelectorAll('.catalog-collection')];
+    expect(collections).toHaveLength(5);
+    for (const collection of collections) {
+      expect(
+        filters.compareDocumentPosition(collection) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+    const team = within(filters).getByRole('button', { name: 'Filtrar coleções: Em equipe' });
+    await user.click(team);
+    await user.click(screen.getByRole('button', { name: /Serviços e Integrações/ }));
+    expect(screen.getByRole('group', { name: 'Filtrar coleções' })).toBe(filters);
+    expect(team.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('separates public app links, technologies and team contributions in the selected project', async () => {
     const user = userEvent.setup();
     mount();
