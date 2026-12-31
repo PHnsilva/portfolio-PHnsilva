@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { catalogPreviews } from '../data/catalogPreviews';
 import { publicCollections, type CatalogProject } from '../data/collections.generated';
 import { projects } from '../data/projects';
 import { bilingual as b, useI18n } from '../i18n/context';
@@ -12,23 +13,168 @@ function GitHubIcon() {
   );
 }
 
+function ProjectPreview({ project }: { project: CatalogProject }) {
+  const { pick } = useI18n();
+  const preview = catalogPreviews[project.repository.toLowerCase()];
+  const [failed, setFailed] = useState(false);
+  const label =
+    preview?.kind === 'deployed' && project.liveUrl
+      ? pick(b('Prévia publicada', 'Published preview'))
+      : pick(b('Captura local', 'Local screenshot'));
+  return (
+    <figure className="catalog-preview">
+      {preview && !failed ? (
+        <img
+          src={preview.src}
+          alt={pick(b(`Captura de ${project.name}`, `${project.nameEn} screenshot`))}
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="catalog-illustration" aria-hidden="true">
+          <div className="catalog-illustration-window">
+            <div className="catalog-illustration-bar">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="catalog-illustration-content">
+              <span>{project.icon}</span>
+              <div>
+                <b>{project.name}</b>
+                <i />
+                <i />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      <figcaption>
+        {preview && !failed ? label : pick(b('Ilustração do projeto', 'Project illustration'))}
+      </figcaption>
+    </figure>
+  );
+}
+
+function ProjectInformation({ project }: { project: CatalogProject }) {
+  const { pick } = useI18n();
+  const detail = projects.find((item) => item.repo?.toLowerCase() === project.url.toLowerCase());
+  return (
+    <div className="catalog-project-body">
+      <ProjectPreview project={project} />
+      <div className="catalog-project-copy">
+        <div className="catalog-tags">
+          <span className="catalog-tag">
+            {project.teamProject
+              ? pick(b('Em equipe', 'Team'))
+              : pick(b('Individual', 'Individual'))}
+          </span>
+          {project.academic === true && (
+            <span className="catalog-tag">{pick(b('Acadêmico', 'Academic'))}</span>
+          )}
+        </div>
+        <p>{pick(b(project.summary, project.summaryEn))}</p>
+        {project.liveUrl && (
+          <p>
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {pick(b('Acessar aplicação', 'Open application'))} ↗
+            </a>
+          </p>
+        )}
+        {detail && (
+          <p>
+            <Link
+              to={`/projetos/${detail.slug}`}
+              aria-label={pick(b(`Ver detalhes de ${project.name}`, `Explore ${project.nameEn}`))}
+            >
+              {pick(b('Ver detalhes', 'Explore project'))} →
+            </Link>
+          </p>
+        )}
+        {project.technologies.length > 0 && (
+          <div className="catalog-project-detail">
+            <strong>{pick(b('Tecnologias do projeto', 'Project technologies'))}</strong>
+            <ul>
+              {project.technologies.map((tech) => (
+                <li key={tech.name}>
+                  {tech.name} · {pick(b(tech.role, tech.roleEn))}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {project.teamProject && project.contribution && project.contributionEn && (
+          <div className="catalog-project-detail">
+            <strong>{pick(b('Minha contribuição', 'My contribution'))}</strong>
+            <p>{pick(b(project.contribution, project.contributionEn))}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CollectionProjects({ items }: { items: CatalogProject[] }) {
+  const { pick } = useI18n();
+  const [openProject, setOpenProject] = useState<string | null>(items[0]?.repository ?? null);
+  if (!items.length)
+    return (
+      <p className="catalog-empty">
+        {pick(b('Nenhum projeto neste filtro.', 'No projects match this filter.'))}
+      </p>
+    );
+  return (
+    <ul className="catalog-projects">
+      {items.map((project) => {
+        const expanded = openProject === project.repository;
+        const id = `catalog-project-${project.repository.replace('/', '-')}`;
+        return (
+          <li key={project.repository}>
+            <div className="catalog-project-heading">
+              <h4>
+                <button
+                  type="button"
+                  id={`${id}-button`}
+                  aria-expanded={expanded}
+                  aria-controls={id}
+                  onClick={() => setOpenProject(expanded ? null : project.repository)}
+                >
+                  <span aria-hidden="true">{project.icon}</span>{' '}
+                  {pick(b(project.name, project.nameEn))}
+                  <span className="catalog-chevron" aria-hidden="true">
+                    {expanded ? '−' : '+'}
+                  </span>
+                </button>
+              </h4>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="catalog-repo-link"
+              >
+                <GitHubIcon /> {project.repository.split('/').pop()}
+              </a>
+            </div>
+            <div id={id} role="region" aria-labelledby={`${id}-button`} hidden={!expanded}>
+              {expanded && <ProjectInformation project={project} />}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function PublicCatalog() {
   const { pick } = useI18n();
+  const [openCollection, setOpenCollection] = useState<string | null>(
+    publicCollections[0]?.id ?? null,
+  );
   const [participation, setParticipation] = useState<'all' | 'individual' | 'team'>('all');
   const [academicOnly, setAcademicOnly] = useState(false);
   const matches = (project: CatalogProject) =>
     (participation === 'all' || (participation === 'team') === project.teamProject) &&
     (!academicOnly || project.academic === true);
-  const count = publicCollections.reduce(
-    (total, collection) =>
-      total +
-      collection.subcategories.reduce(
-        (n, section) => n + section.projects.filter(matches).length,
-        0,
-      ),
-    0,
-  );
-
   return (
     <div className="public-catalog" id="colecoes">
       <div className="section-heading">
@@ -42,17 +188,6 @@ export default function PublicCatalog() {
           </h2>
         </div>
       </div>
-      <nav
-        className="catalog-nav"
-        aria-label={pick(b('Coleções de projetos', 'Project collections'))}
-      >
-        {publicCollections.map((collection) => (
-          <a key={collection.id} href={`#colecao-${collection.id}`}>
-            <span aria-hidden="true">{collection.icon}</span>{' '}
-            {pick(b(collection.name, collection.nameEn))}
-          </a>
-        ))}
-      </nav>
       <div
         className="project-filters"
         role="group"
@@ -83,111 +218,47 @@ export default function PublicCatalog() {
           {pick(b('Acadêmicos', 'Academic'))}
         </button>
       </div>
-      <p className="sr-only" role="status">
-        {count} {pick(b('projetos exibidos', 'projects shown'))}
-      </p>
       {publicCollections.map((collection) => {
-        const sections = collection.subcategories.filter((section) =>
-          section.projects.some(matches),
-        );
+        const expanded = openCollection === collection.id;
+        const items = collection.subcategories
+          .flatMap((section) => section.projects)
+          .filter(matches);
+        const id = `catalog-panel-${collection.id}`;
         return (
-          <section
-            className="catalog-collection"
-            id={`colecao-${collection.id}`}
-            key={collection.id}
-          >
-            <div className="catalog-collection-heading">
-              <h3>
+          <section className="catalog-collection" key={collection.id}>
+            <h3 className="catalog-collection-title">
+              <button
+                type="button"
+                id={`${id}-button`}
+                aria-expanded={expanded}
+                aria-controls={id}
+                onClick={() => setOpenCollection(expanded ? null : collection.id)}
+              >
                 <span aria-hidden="true">{collection.icon}</span>{' '}
                 {pick(b(collection.name, collection.nameEn))}
-              </h3>
-              <a href={collection.url} target="_blank" rel="noopener noreferrer">
-                <GitHubIcon /> {collection.url.split('/').pop()}
-              </a>
+                <small>
+                  {items.length} {pick(b('projetos', 'projects'))}
+                </small>
+                <span className="catalog-chevron" aria-hidden="true">
+                  {expanded ? '−' : '+'}
+                </span>
+              </button>
+            </h3>
+            <div id={id} role="region" aria-labelledby={`${id}-button`} hidden={!expanded}>
+              {expanded && (
+                <>
+                  <a
+                    className="catalog-collection-link"
+                    href={collection.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <GitHubIcon /> {collection.url.split('/').pop()}
+                  </a>
+                  <CollectionProjects key={`${participation}-${academicOnly}`} items={items} />
+                </>
+              )}
             </div>
-            {sections.length === 0 && (
-              <p className="catalog-empty">
-                {pick(b('Nenhum projeto neste filtro.', 'No projects match this filter.'))}
-              </p>
-            )}
-            {sections.map((section) => (
-              <section className="catalog-subsection" key={section.id}>
-                <h4>
-                  <span aria-hidden="true">{section.icon}</span>{' '}
-                  {pick(b(section.name, section.nameEn))}
-                </h4>
-                <ul className="catalog-projects">
-                  {section.projects.filter(matches).map((project) => {
-                    const detail = projects.find(
-                      (item) => item.repo?.toLowerCase() === project.url.toLowerCase(),
-                    );
-                    return (
-                      <li key={project.repository}>
-                        <div className="catalog-project-heading">
-                          <h5>{pick(b(project.name, project.nameEn))}</h5>
-                          <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="catalog-repo-link"
-                          >
-                            <GitHubIcon /> {project.repository.split('/').pop()}
-                          </a>
-                          <span className="catalog-tag">
-                            {project.teamProject
-                              ? pick(b('Em equipe', 'Team'))
-                              : pick(b('Individual', 'Individual'))}
-                          </span>
-                          {project.academic === true && (
-                            <span className="catalog-tag">{pick(b('Acadêmico', 'Academic'))}</span>
-                          )}
-                        </div>
-                        <p>{pick(b(project.summary, project.summaryEn))}</p>
-                        {project.liveUrl && (
-                          <p>
-                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                              {pick(b('Acessar aplicação', 'Open application'))} ↗
-                            </a>
-                          </p>
-                        )}
-                        {detail && (
-                          <p>
-                            <Link
-                              to={`/projetos/${detail.slug}`}
-                              aria-label={pick(
-                                b(`Ver detalhes de ${project.name}`, `Explore ${project.nameEn}`),
-                              )}
-                            >
-                              {pick(b('Ver detalhes', 'Explore project'))} →
-                            </Link>
-                          </p>
-                        )}
-                        {project.technologies.length > 0 && (
-                          <div className="catalog-project-detail">
-                            <strong>
-                              {pick(b('Tecnologias do projeto', 'Project technologies'))}
-                            </strong>
-                            <ul>
-                              {project.technologies.map((tech) => (
-                                <li key={tech.name}>
-                                  {tech.name} · {pick(b(tech.role, tech.roleEn))}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        {project.teamProject && project.contribution && project.contributionEn && (
-                          <div className="catalog-project-detail">
-                            <strong>{pick(b('Minha contribuição', 'My contribution'))}</strong>
-                            <p>{pick(b(project.contribution, project.contributionEn))}</p>
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
           </section>
         );
       })}
@@ -197,7 +268,13 @@ export default function PublicCatalog() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        {pick(b('Acervo de engenharia · Triangulum', 'Engineering reference · Triangulum'))} ↗
+        {pick(
+          b(
+            'Base de Engenharia de Software · Triangulum',
+            'Software Engineering Knowledge Base · Triangulum',
+          ),
+        )}{' '}
+        ↗
       </a>
     </div>
   );

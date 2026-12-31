@@ -14,7 +14,8 @@ function mount(path = '/') {
   );
 }
 describe('Portfolio visitor journeys', () => {
-  it('separates public app links, technologies and contributions in catalog entries', () => {
+  it('separates public app links, technologies and team contributions in the selected project', async () => {
+    const user = userEvent.setup();
     mount();
     const link = document.querySelector('a[href="https://calendar-mate.vercel.app"]');
     const entry = link?.closest('li');
@@ -22,12 +23,14 @@ describe('Portfolio visitor journeys', () => {
     expect(entry?.textContent).toContain('Google Calendar');
     expect(entry?.textContent).not.toContain('Minha contribuição');
     expect(entry?.querySelector('a[href="https://github.com/PHnsilva/CalendarMate"]')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Meritum/ }));
     const teamEntry = document
       .querySelector('a[href="https://github.com/PHnsilva/Meritum"]')
       ?.closest('li');
     expect(teamEntry?.textContent).toContain('Minha contribuição');
   });
-  it('shows all collections and their projects by section immediately', () => {
+  it('opens applications first and replaces the expanded collection and project on selection', async () => {
+    const user = userEvent.setup();
     mount();
     expect(screen.getAllByRole('main')).toHaveLength(1);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
@@ -37,25 +40,37 @@ describe('Portfolio visitor journeys', () => {
         .getAttribute('src'),
     ).toBe('/images/pedro-hero.jpeg');
     expect(document.querySelectorAll('.catalog-collection')).toHaveLength(5);
-    expect(document.querySelectorAll('.catalog-subsection')).toHaveLength(
-      publicCollections.reduce((n, collection) => n + collection.subcategories.length, 0),
+    expect(document.querySelector('.catalog-subsection')).toBeNull();
+    expect(screen.getByRole('button', { name: /Aplicações/ }).getAttribute('aria-expanded')).toBe(
+      'true',
     );
-    expect(document.querySelectorAll('.catalog-projects > li')).toHaveLength(
-      publicCollections.reduce(
-        (n, collection) =>
-          n + collection.subcategories.reduce((m, section) => m + section.projects.length, 0),
-        0,
-      ),
-    );
-    expect(document.querySelector('.project-card')).toBeNull();
     expect(
-      screen.getByRole('navigation', { name: 'Coleções de projetos' }).querySelectorAll('a'),
-    ).toHaveLength(5);
+      screen.getByRole('button', { name: /Serviços e Integrações/ }).getAttribute('aria-expanded'),
+    ).toBe('false');
+    expect(document.querySelectorAll('.catalog-projects > li')).toHaveLength(
+      publicCollections[0].subcategories.reduce((n, section) => n + section.projects.length, 0),
+    );
+    expect(document.querySelectorAll('.catalog-project-body')).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: /Meritum/ }));
+    expect(document.querySelectorAll('.catalog-project-body')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /CalendarMate/ }).getAttribute('aria-expanded')).toBe(
+      'false',
+    );
+    await user.click(screen.getByRole('button', { name: /Serviços e Integrações/ }));
+    expect(screen.getByRole('button', { name: /Aplicações/ }).getAttribute('aria-expanded')).toBe(
+      'false',
+    );
+    expect(screen.getByRole('button', { name: /SlothBridge/ }).getAttribute('aria-expanded')).toBe(
+      'true',
+    );
+    expect(document.querySelectorAll('.catalog-project-body')).toHaveLength(1);
+    expect(document.querySelector('.project-card')).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
   it('opens a case study and returns to the correct home section from its header', async () => {
     const user = userEvent.setup();
     mount();
+    await user.click(screen.getByRole('button', { name: /Meritum/ }));
     await user.click(screen.getByRole('link', { name: 'Ver detalhes de Meritum' }));
     expect(screen.getByRole('heading', { name: 'Minha participação' })).toBeTruthy();
     expect(window.location.pathname).toBe('/projetos/meritum');
@@ -84,6 +99,7 @@ describe('Portfolio visitor journeys', () => {
     expect(screen.getByRole('link', { name: 'View projects' })).toBeTruthy();
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('portfolio.lang')).toBe('en');
+    await user.click(screen.getByRole('button', { name: /Services & Integrations/ }));
     await user.click(screen.getByRole('link', { name: 'Explore SlothBridge' }));
     expect(screen.getByRole('heading', { name: 'The approach' })).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'My contribution' })).toBeNull();
@@ -153,10 +169,17 @@ describe('Portfolio visitor journeys', () => {
     const filters = screen.getByRole('group', { name: 'Filtrar coleções' });
     await user.click(within(filters).getByRole('button', { name: 'Filtrar coleções: Em equipe' }));
     await user.click(within(filters).getByRole('button', { name: 'Acadêmicos' }));
-    const entries = [...container.querySelectorAll('.catalog-projects > li')];
+    const entries = [...container.querySelectorAll('.catalog-project-heading')];
     expect(entries.some((entry) => entry.textContent?.includes('Meritum'))).toBe(true);
-    expect(entries.every((entry) => entry.textContent?.includes('Em equipe'))).toBe(true);
-    expect(entries.every((entry) => entry.textContent?.includes('Acadêmico'))).toBe(true);
+    expect(
+      entries.every((entry) => {
+        const project = publicCollections[0].subcategories
+          .flatMap((section) => section.projects)
+          .find((item) => entry.textContent?.includes(item.name));
+        return project?.teamProject === true && project.academic === true;
+      }),
+    ).toBe(true);
+    expect(container.querySelector('.catalog-project-body')?.textContent).toContain('Acadêmico');
   });
   it('provides real contact links and protects external browsing', () => {
     mount();
