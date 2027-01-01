@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { catalogPreviews } from '../data/catalogPreviews';
 import { publicCollections, type CatalogProject } from '../data/collections.generated';
+import { presentProject } from '../data/catalogPresentation';
 import { projects } from '../data/projects';
 import { bilingual as b, useI18n } from '../i18n/context';
+import CatalogPreview from './CatalogPreview';
 
 function GitHubIcon() {
   return (
@@ -13,55 +14,13 @@ function GitHubIcon() {
   );
 }
 
-function ProjectPreview({ project }: { project: CatalogProject }) {
-  const { pick } = useI18n();
-  const preview = catalogPreviews[project.repository.toLowerCase()];
-  const [failed, setFailed] = useState(false);
-  const label =
-    preview?.kind === 'deployed' && project.liveUrl
-      ? pick(b('Prévia publicada', 'Published preview'))
-      : pick(b('Captura local', 'Local screenshot'));
-  return (
-    <figure className="catalog-preview">
-      {preview && !failed ? (
-        <img
-          src={preview.src}
-          alt={pick(b(`Captura de ${project.name}`, `${project.nameEn} screenshot`))}
-          loading="lazy"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <div className="catalog-illustration" aria-hidden="true">
-          <div className="catalog-illustration-window">
-            <div className="catalog-illustration-bar">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="catalog-illustration-content">
-              <span>{project.icon}</span>
-              <div>
-                <b>{project.name}</b>
-                <i />
-                <i />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      <figcaption>
-        {preview && !failed ? label : pick(b('Ilustração do projeto', 'Project illustration'))}
-      </figcaption>
-    </figure>
-  );
-}
-
 function ProjectInformation({ project }: { project: CatalogProject }) {
   const { pick } = useI18n();
-  const detail = projects.find((item) => item.repo?.toLowerCase() === project.url.toLowerCase());
+  project = presentProject(project);
+  const study = projects.find((item) => item.repo?.toLowerCase() === project.url.toLowerCase());
   return (
     <div className="catalog-project-body">
-      <ProjectPreview project={project} />
+      <CatalogPreview key={project.repository} project={project} />
       <div className="catalog-project-copy">
         <div className="catalog-tags">
           <span className="catalog-tag">
@@ -81,16 +40,14 @@ function ProjectInformation({ project }: { project: CatalogProject }) {
             </a>
           </p>
         )}
-        {detail && (
-          <p>
-            <Link
-              to={`/projetos/${detail.slug}`}
-              aria-label={pick(b(`Ver detalhes de ${project.name}`, `Explore ${project.nameEn}`))}
-            >
-              {pick(b('Ver detalhes', 'Explore project'))} →
-            </Link>
-          </p>
-        )}
+        <p>
+          <Link
+            to={study ? `/projetos/${study.slug}` : `/projetos/catalogo/${project.repository}`}
+            aria-label={pick(b(`Ver detalhes de ${project.name}`, `Explore ${project.nameEn}`))}
+          >
+            {pick(b('Ver detalhes', 'Explore project'))} →
+          </Link>
+        </p>
         {project.technologies.length > 0 && (
           <div className="catalog-project-detail">
             <strong>{pick(b('Tecnologias do projeto', 'Project technologies'))}</strong>
@@ -102,6 +59,16 @@ function ProjectInformation({ project }: { project: CatalogProject }) {
               ))}
             </ul>
           </div>
+        )}
+        {project.technologies.length === 0 && (
+          <p>
+            {pick(
+              b(
+                'Tecnologias ainda não informadas nas fontes públicas.',
+                'Technologies are not yet listed in public sources.',
+              ),
+            )}
+          </p>
         )}
         {project.teamProject && project.contribution && project.contributionEn && (
           <div className="catalog-project-detail">
