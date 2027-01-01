@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advance, newRace, ROAD, steer } from '../src/games/racer';
+import { advance, newRace, ROAD, RACE_SPEED, setLane, speedKmh, steer } from '../src/games/racer';
 
 describe('pixel racer', () => {
   it('moves automatically, accelerates and caps difficulty during a long run', () => {
@@ -7,18 +7,30 @@ describe('pixel racer', () => {
     for (let i = 0; i < 3600; i++) advance(race, 1 / 60, () => 0);
     expect(race.crashed).toBe(false);
     expect(race.distance).toBeGreaterThan(2000);
-    expect(race.speed).toBe(newRace().speed * 2);
+    expect(race.speed).toBe(RACE_SPEED.maximum);
     expect(race.obstacles.every((o) => o.y < ROAD.height + 48)).toBe(true);
     const rows = race.obstacles.map((o) => o.y).sort((a, b) => a - b);
     for (let i = 1; i < rows.length; i++) expect(rows[i] - rows[i - 1]).toBeGreaterThan(180);
   });
-  it('starts 20 percent slower and automatically reaches twice its initial speed in 45 seconds', () => {
+  it('accelerates smoothly and reaches the speed limit after 27 seconds', () => {
     const race = newRace();
-    expect(race.speed).toBe(315 * 0.8);
+    expect(race.speed).toBe(RACE_SPEED.initial);
     for (let i = 0; i < 600; i++) advance(race, 1 / 60, () => 0);
-    expect(race.speed).toBeCloseTo(308, 5);
-    for (let i = 600; i < 2700; i++) advance(race, 1 / 60, () => 0);
-    expect(race.speed).toBeCloseTo(newRace().speed * 2, 5);
+    expect(race.speed).toBeCloseTo(392, 5);
+    expect(speedKmh(race.speed)).toBeGreaterThan(speedKmh(RACE_SPEED.initial));
+    for (let i = 600; i < 1620; i++) advance(race, 1 / 60, () => 0);
+    expect(race.speed).toBeCloseTo(RACE_SPEED.maximum, 5);
+  });
+  it('selects a lane directly for touch input and keeps the selection in bounds', () => {
+    const race = newRace();
+    setLane(race, 2);
+    advance(race, 0.1);
+    expect(race.lane).toBe(2);
+    expect(race.x).toBeGreaterThan(ROAD.lanes[1]);
+    setLane(race, -1);
+    expect(race.lane).toBe(0);
+    setLane(race, NaN);
+    expect(race.lane).toBe(0);
   });
   it('clamps steering at the road boundaries and detects collision while crossing lanes', () => {
     const race = newRace();

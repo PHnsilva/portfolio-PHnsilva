@@ -1,6 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { bilingual as b, useI18n } from '../i18n/context';
-import { advance, newRace, ROAD, steer, type Race } from '../games/racer';
+import {
+  advance,
+  newRace,
+  ROAD,
+  RACE_SPEED,
+  setLane,
+  speedKmh,
+  steer,
+  type Race,
+} from '../games/racer';
 
 type Phase = 'ready' | 'running' | 'paused' | 'ended';
 
@@ -9,6 +18,7 @@ function drawRace(ctx: CanvasRenderingContext2D, race: Race) {
   ctx.fillStyle = '#453a2c';
   ctx.fillRect(0, 0, 340, 340);
   const scroll = Math.floor(race.distance * 5);
+  const intensity = (race.speed - RACE_SPEED.initial) / (RACE_SPEED.maximum - RACE_SPEED.initial);
   for (let y = -60; y < 380; y += 60) {
     const py = y + (scroll % 60);
     ctx.fillStyle = '#71806a';
@@ -29,6 +39,16 @@ function drawRace(ctx: CanvasRenderingContext2D, race: Race) {
     ctx.fillRect(129, y + (scroll % 48), 2, 23);
     ctx.fillRect(209, y + (scroll % 48), 2, 23);
   }
+  // Faster movement lengthens the passing streaks along the road edges.
+  ctx.globalAlpha = 0.16 + intensity * 0.48;
+  ctx.fillStyle = '#c0c3a2';
+  for (let i = 0; i < 8; i++) {
+    const x = [5, 29, 52, 62, 277, 288, 306, 332][i];
+    const y = ((scroll * (i % 2 ? 1 : 0.85) + i * 53) % 110) - 35;
+    const length = 3 + intensity * 24;
+    for (let offset = 0; offset < 440; offset += 110) ctx.fillRect(x, y + offset, 2, length);
+  }
+  ctx.globalAlpha = 1;
   function car(x: number, y: number, color: string, player: boolean) {
     x = Math.round(x);
     y = Math.round(y);
@@ -71,10 +91,11 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
   const { pick } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const gesture = useRef<{ id: number; x: number; swiped: boolean } | null>(null);
   const race = useRef(newRace());
   const phase = useRef<Phase>('ready');
   const [view, setView] = useState<Phase>('ready');
-  const [hud, setHud] = useState(() => ({ distance: 0, speed: Math.round(newRace().speed * 0.4) }));
+  const [hud, setHud] = useState(() => ({ distance: 0, speed: speedKmh(newRace().speed) }));
   function changePhase(next: Phase) {
     phase.current = next;
     setView(next);
@@ -97,7 +118,7 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
         if (time - lastHud > 100 || race.current.crashed) {
           setHud({
             distance: Math.floor(race.current.distance),
-            speed: Math.round(race.current.speed * 0.4),
+            speed: speedKmh(race.current.speed),
           });
           lastHud = time;
         }
@@ -120,12 +141,47 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
   }, []);
   function start() {
     race.current = newRace();
-    setHud({ distance: 0, speed: Math.round(race.current.speed * 0.4) });
+    gesture.current = null;
+    setHud({ distance: 0, speed: speedKmh(race.current.speed) });
     changePhase('running');
     canvas.current?.focus();
   }
   function move(direction: -1 | 1) {
     if (phase.current === 'running') steer(race.current, direction);
+  }
+  function steerButtonDown(event: ReactPointerEvent<HTMLButtonElement>, direction: -1 | 1) {
+    if (event.isPrimary && event.button === 0) move(direction);
+  }
+  function trackPointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if (phase.current !== 'running' || !event.isPrimary || event.button !== 0) return;
+    gesture.current = { id: event.pointerId, x: event.clientX, swiped: false };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+  function trackPointerMove(event: ReactPointerEvent<HTMLCanvasElement>) {
+    const current = gesture.current;
+    if (!current || current.id !== event.pointerId || current.swiped) return;
+    const delta = event.clientX - current.x;
+    if (Math.abs(delta) >= 20) {
+      move(delta < 0 ? -1 : 1);
+      current.swiped = true;
+    }
+  }
+  function trackPointerUp(event: ReactPointerEvent<HTMLCanvasElement>) {
+    const current = gesture.current;
+    if (!current || current.id !== event.pointerId) return;
+    if (!current.swiped && phase.current === 'running') {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      if (bounds.width > 0) {
+        const x = ((event.clientX - bounds.left) / bounds.width) * ROAD.width;
+        const lane = ROAD.lanes.reduce(
+          (best, center, index) =>
+            Math.abs(center - x) < Math.abs(ROAD.lanes[best] - x) ? index : best,
+          0,
+        );
+        setLane(race.current, lane);
+      }
+    }
+    gesture.current = null;
   }
   function pause() {
     if (phase.current === 'running') changePhase('paused');
@@ -177,17 +233,33 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
         <span>{hud.distance} m</span>
         <span>{hud.speed} km/h</span>
       </div>
+      <div className="race-speed-meter" aria-hidden="true">
+        <span
+          style={{
+            width: `${((hud.speed - speedKmh(RACE_SPEED.initial)) / (speedKmh(RACE_SPEED.maximum) - speedKmh(RACE_SPEED.initial))) * 100}%`,
+          }}
+        />
+      </div>
       <div className="race-track">
         <canvas
           ref={canvas}
           width={ROAD.width}
           height={ROAD.height}
           tabIndex={0}
+          onPointerDown={trackPointerDown}
+          onPointerMove={trackPointerMove}
+          onPointerUp={trackPointerUp}
+          onPointerCancel={() => {
+            gesture.current = null;
+          }}
+          onLostPointerCapture={() => {
+            gesture.current = null;
+          }}
           role="img"
           aria-label={pick(
             b(
-              'Pista: use as setas esquerda e direita ou os botões para mudar de faixa.',
-              'Track: use left and right arrows or buttons to switch lanes.',
+              'Pista: toque em uma faixa, deslize ou use as setas para mudar de faixa.',
+              'Track: tap a lane, swipe, or use the arrows to switch lanes.',
             ),
           )}
         >
@@ -208,7 +280,10 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           disabled={view !== 'running'}
-          onClick={() => move(-1)}
+          onPointerDown={(event) => steerButtonDown(event, -1)}
+          onClick={(event) => {
+            if (event.detail === 0) move(-1);
+          }}
           aria-label={pick(b('Virar à esquerda', 'Steer left'))}
         >
           ←
@@ -217,7 +292,10 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           disabled={view !== 'running'}
-          onClick={() => move(1)}
+          onPointerDown={(event) => steerButtonDown(event, 1)}
+          onClick={(event) => {
+            if (event.detail === 0) move(1);
+          }}
           aria-label={pick(b('Virar à direita', 'Steer right'))}
         >
           →
@@ -246,8 +324,8 @@ export default function PlayBreak({ onClose }: { onClose: () => void }) {
       <small>
         {pick(
           b(
-            '← → ou A / D para dirigir. P pausa. Esc fecha.',
-            '← → or A / D to steer. P pauses. Esc closes.',
+            'Toque na pista ou deslize para dirigir. ← → ou A / D no teclado. P pausa. Esc fecha.',
+            'Tap or swipe on the track to steer. Use ← → or A / D on a keyboard. P pauses. Esc closes.',
           ),
         )}
       </small>

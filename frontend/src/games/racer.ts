@@ -1,4 +1,6 @@
 export const ROAD = { width: 340, height: 340, lanes: [90, 170, 250], playerY: 272 };
+export const RACE_SPEED = { initial: 252, maximum: 630, acceleration: 14 };
+export const speedKmh = (speed: number) => Math.round(speed * 0.4);
 export type Obstacle = { lane: number; y: number; kind: 'car' | 'barrier' };
 export type Race = {
   lane: number;
@@ -16,14 +18,17 @@ export function newRace(): Race {
     x: 170,
     seconds: 0,
     distance: 0,
-    speed: 252,
+    speed: RACE_SPEED.initial,
     untilSpawn: 100,
     obstacles: [],
     crashed: false,
   };
 }
 export function steer(race: Race, direction: -1 | 1) {
-  if (!race.crashed) race.lane = Math.max(0, Math.min(2, race.lane + direction));
+  setLane(race, race.lane + direction);
+}
+export function setLane(race: Race, lane: number) {
+  if (!race.crashed && Number.isInteger(lane)) race.lane = Math.max(0, Math.min(2, lane));
 }
 /** Bounded substeps prevent tunnelling and jumps after interrupted frames. */
 export function advance(race: Race, elapsed: number, random = Math.random) {
@@ -33,7 +38,10 @@ export function advance(race: Race, elapsed: number, random = Math.random) {
     const dt = Math.min(remaining, 1 / 120);
     remaining -= dt;
     race.seconds += dt;
-    race.speed = Math.min(504, 252 + race.seconds * 5.6);
+    race.speed = Math.min(
+      RACE_SPEED.maximum,
+      RACE_SPEED.initial + race.seconds * RACE_SPEED.acceleration,
+    );
     const travel = race.speed * dt;
     race.distance += travel / 5;
     const target = ROAD.lanes[race.lane];
@@ -41,13 +49,16 @@ export function advance(race: Race, elapsed: number, random = Math.random) {
     for (const obstacle of race.obstacles) obstacle.y += travel;
     race.untilSpawn -= travel;
     if (race.untilSpawn <= 0) {
-      // One obstacle per row leaves two lanes free, with a consistent distance gap.
+      // Keep reaction time reasonably consistent as the road moves faster.
       race.obstacles.push({
         lane: Math.min(2, Math.floor(random() * 3)),
         y: -48,
         kind: random() < 0.5 ? 'car' : 'barrier',
       });
-      race.untilSpawn += 185 + random() * 65;
+      const progress =
+        (race.speed - RACE_SPEED.initial) / (RACE_SPEED.maximum - RACE_SPEED.initial);
+      const gapSeconds = 0.95 - 0.2 * progress + random() * 0.2;
+      race.untilSpawn += race.speed * gapSeconds;
     }
     race.crashed = race.obstacles.some(
       (obstacle) =>
