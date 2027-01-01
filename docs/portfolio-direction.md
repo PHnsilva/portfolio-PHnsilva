@@ -13,7 +13,7 @@ O portfólio é uma vitrine do trabalho de Pedro, sem chamada para contratação
 
 ## Vitrine
 
-A página inicial organiza os projetos públicos nas cinco coleções. A coleção Aplicações começa aberta. Ao selecionar outra coleção, a anterior se fecha. Os projetos são apresentados em uma lista sem os títulos das subseções dos catálogos. Apenas um projeto permanece expandido por vez, com prévia, descrição e links. Tecnologias e contribuições em equipe aparecem quando disponíveis. Os filtros de participação e contexto acadêmico são independentes.
+A página inicial organiza os projetos públicos nas cinco coleções. Os cards de seleção aparecem acima dos filtros e dos projetos. Aplicações começa selecionada. Ao selecionar outro card, seu conteúdo substitui o anterior. Os projetos são apresentados em uma lista sem os títulos das subseções dos catálogos. Apenas um projeto permanece expandido por vez, com prévia, descrição e links. Tecnologias e contribuições em equipe aparecem quando disponíveis. Os filtros de participação e contexto acadêmico são independentes.
 
 As prévias publicadas ou capturas locais são associadas ao repositório em `catalogPreviews.ts`. Quando não existe uma captura cadastrada, a página apresenta uma ilustração identificada como tal. O link da aplicação publicada permanece disponível quando informado no catálogo.
 

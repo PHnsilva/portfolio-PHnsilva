@@ -167,14 +167,15 @@ function CollectionProjects({ items }: { items: CatalogProject[] }) {
 
 export default function PublicCatalog() {
   const { pick } = useI18n();
-  const [openCollection, setOpenCollection] = useState<string | null>(
-    publicCollections[0]?.id ?? null,
-  );
+  const [openCollection, setOpenCollection] = useState(publicCollections[0]?.id ?? '');
   const [participation, setParticipation] = useState<'all' | 'individual' | 'team'>('all');
   const [academicOnly, setAcademicOnly] = useState(false);
   const matches = (project: CatalogProject) =>
     (participation === 'all' || (participation === 'team') === project.teamProject) &&
     (!academicOnly || project.academic === true);
+  const collection = publicCollections.find((item) => item.id === openCollection);
+  const items =
+    collection?.subcategories.flatMap((section) => section.projects).filter(matches) ?? [];
   return (
     <div className="public-catalog" id="colecoes">
       <div className="section-heading">
@@ -187,6 +188,27 @@ export default function PublicCatalog() {
             <span className="heading-pixel" aria-hidden="true" />
           </h2>
         </div>
+      </div>
+      <div
+        className="catalog-cards"
+        role="group"
+        aria-label={pick(b('Selecionar coleção', 'Select collection'))}
+      >
+        {publicCollections.map((item) => (
+          <button
+            key={item.id}
+            id={`catalog-card-${item.id}`}
+            type="button"
+            aria-pressed={openCollection === item.id}
+            aria-controls="catalog-selected-collection"
+            onClick={() => setOpenCollection(item.id)}
+          >
+            <span className="catalog-card-icon" aria-hidden="true">
+              {item.icon}
+            </span>
+            <span>{pick(b(item.name, item.nameEn))}</span>
+          </button>
+        ))}
       </div>
       <div
         className="project-filters"
@@ -218,50 +240,26 @@ export default function PublicCatalog() {
           {pick(b('Acadêmicos', 'Academic'))}
         </button>
       </div>
-      {publicCollections.map((collection) => {
-        const expanded = openCollection === collection.id;
-        const items = collection.subcategories
-          .flatMap((section) => section.projects)
-          .filter(matches);
-        const id = `catalog-panel-${collection.id}`;
-        return (
-          <section className="catalog-collection" key={collection.id}>
-            <h3 className="catalog-collection-title">
-              <button
-                type="button"
-                id={`${id}-button`}
-                aria-expanded={expanded}
-                aria-controls={id}
-                onClick={() => setOpenCollection(expanded ? null : collection.id)}
-              >
-                <span aria-hidden="true">{collection.icon}</span>{' '}
-                {pick(b(collection.name, collection.nameEn))}
-                <small>
-                  {items.length} {pick(b('projetos', 'projects'))}
-                </small>
-                <span className="catalog-chevron" aria-hidden="true">
-                  {expanded ? '−' : '+'}
-                </span>
-              </button>
-            </h3>
-            <div id={id} role="region" aria-labelledby={`${id}-button`} hidden={!expanded}>
-              {expanded && (
-                <>
-                  <a
-                    className="catalog-collection-link"
-                    href={collection.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <GitHubIcon /> {collection.url.split('/').pop()}
-                  </a>
-                  <CollectionProjects key={`${participation}-${academicOnly}`} items={items} />
-                </>
-              )}
-            </div>
-          </section>
-        );
-      })}
+      {collection && (
+        <section
+          className="catalog-collection"
+          id="catalog-selected-collection"
+          aria-labelledby={`catalog-card-${collection.id}`}
+        >
+          <a
+            className="catalog-collection-link"
+            href={collection.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitHubIcon /> {collection.url.split('/').pop()}
+          </a>
+          <CollectionProjects
+            key={`${collection.id}-${participation}-${academicOnly}`}
+            items={items}
+          />
+        </section>
+      )}
       <a
         className="all-projects"
         href="https://github.com/PHnsilva/Triangulum"
