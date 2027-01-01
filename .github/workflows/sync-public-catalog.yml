@@ -1,52 +1,82 @@
-name: Sync public catalog
+name: Sync public collections
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '30 4 * * *'
-      timezone: "America/Sao_Paulo"
-    - cron: '30 16 * * *'
-      timezone: "America/Sao_Paulo"
+    inputs:
+      mode:
+        description: Validar a apresentação ou sincronizar os catálogos públicos
+        type: choice
+        required: true
+        default: validation
+        options:
+          - validation
+          - sync
 
 permissions:
   contents: read
 
 concurrency:
-  group: public-catalog-sync
+  group: public-collections-${{ github.ref }}-${{ inputs.mode }}
   cancel-in-progress: false
 
 jobs:
-  sync:
+  validate:
+    if: inputs.mode == 'validation'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out the portfolio
-        uses: actions/checkout@v7
-
-      - name: Create read-only catalog token
-        id: atlas-token
-        uses: actions/create-github-app-token@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          app-id: ${{ vars.ATLAS_READ_APP_ID }}
-          private-key: ${{ secrets.ATLAS_READ_APP_PRIVATE_KEY }}
-          owner: PHnsilva
-          repositories: ${{ secrets.CATALOG_REPOSITORY_NAME }}
-          permission-contents: read
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Validate the committed catalog without publishing
+        run: |
+          node scripts/validate-portfolio-snapshot.mjs
+          node --test scripts/tests/*.test.mjs
+      - name: Validate the portfolio
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm run format:check
+          npm test
+          npm run build
 
-      - name: Create publication token
-        id: publication-token
-        uses: actions/create-github-app-token@v3
+  sync:
+    if: inputs.mode == 'sync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          app-id: ${{ vars.COLLECTION_WRITE_APP_ID }}
-          private-key: ${{ secrets.COLLECTION_WRITE_APP_PRIVATE_KEY }}
-          owner: PHnsilva
-          repositories: Aplicacoes,Servicos-e-Integracoes,Ferramentas,IA-Aplicada,Jogos,portfolio-PHnsilva
-          permission-contents: write
-          permission-pull-requests: write
-
-      - name: Generate collection updates and open review pull requests
+          node-version: 24
+      - name: Validate synchronization
+        run: node --test scripts/tests/*.test.mjs
+      - name: Read public collections
+        id: generate
         env:
-          ATLAS_READ_TOKEN: ${{ steps.atlas-token.outputs.token }}
-          CATALOG_REPOSITORY_NAME: ${{ secrets.CATALOG_REPOSITORY_NAME }}
-          COLLECTION_WRITE_TOKEN: ${{ steps.publication-token.outputs.token }}
-        run: python scripts/sync_public_catalog.py
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/sync-public-collections.mjs --output frontend/src/data/collections.generated.ts
+          if git diff --quiet -- frontend/src/data/collections.generated.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build generated portfolio
+        if: steps.generate.outputs.changed == 'true'
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Propose portfolio changes
+        if: steps.generate.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/propose-public-collections.sh

@@ -1,44 +1,27 @@
-# Sincronização do catálogo público
+# Sincronização das coleções públicas
 
-## Dados apresentados
+Os cinco repositórios de coleção mantêm o arquivo catalog.json na branch principal. O arquivo é a fonte estruturada do portfólio. O README de cada coleção apresenta os mesmos projetos para leitura humana. A curadoria atualiza ambos quando há mudança relevante.
 
-O portfólio recebe um arquivo tipado gerado a partir do catálogo editorial central. O navegador não consulta a API do GitHub e não contém credenciais. O arquivo gerado inclui somente nome, resumo, URL, ícone, categoria, subseção e participação confirmados para publicação pública.
+## Contrato
 
-A seleção editorial de projetos em destaque permanece em `frontend/src/data/projects.ts`. A sincronização altera somente `frontend/src/data/collections.generated.ts`.
+Cada catálogo declara schemaVersion 1, id, name, nameEn, url, icon e subcategories. Cada subseção contém id, name, nameEn, icon e projects. Um projeto contém repository, url, name, nameEn, summary, summaryEn, icon, participation e academic. Participation aceita individual ou team. Academic aceita true, false ou null quando o contexto ainda não foi confirmado. As descrições devem ser breves e amigáveis, explicar o fluxo principal em linguagem acessível e incluir apenas alternativas relevantes. O campo opcional liveUrl aponta para a aplicação publicada e verificada. O link do repositório permanece em url. Technologies contém name, role e roleEn para explicar separadamente a função de cada tecnologia. Contribution e contributionEn são opcionais e descrevem apenas a contribuição comprovada de Pedro. Não inclua listas de commits, issues ou PRs.
 
-## Execução e resultados
+O catálogo aceita somente links de repositórios públicos verificáveis. Projetos privados não entram na sincronização. A divulgação de qualquer informação privada exige autorização específica de Pedro e um procedimento editorial separado.
 
-O workflow `.github/workflows/sync-public-catalog.yml` oferece execução manual e agenda duas sincronizações diárias, às 04h30 e às 16h30 em `America/Sao_Paulo`. Ele roda em um runner hospedado pelo GitHub e usa a API do GitHub e a biblioteca padrão do Python; não depende de o computador do proprietário estar ligado. O agendamento do GitHub pode atrasar ou, em períodos de alta carga, descartar uma execução. Os dois horários aumentam a redundância, mas não constituem garantia de execução; o workflow também pode ser iniciado manualmente.
+As descrições apresentam o problema, a solução e o motivo do fluxo em linguagem acessível. As tecnologias e suas funções ficam em campo separado. Contribution e contributionEn são permitidos somente em projetos em equipe, inclusive acadêmicos, e devem identificar apenas a participação comprovada de Pedro. Projetos individuais não exibem essa seção.
 
-Antes de gerar qualquer saída, o sincronizador consulta publicamente cada repositório listado e confirma que o GitHub o identifica como público. Cada destino é comparado à sua branch padrão. Quando há divergência, o workflow cria ou atualiza uma branch de sincronização e abre um PR. A execução não grava diretamente nas branches padrão, não faz merge e não modifica os pins do perfil.
+## Execução
 
-Os destinos são os cinco repositórios de coleção e o próprio portfólio. Nos README, somente a seção cercada por marcadores é gerada; conteúdo editorial antes ou depois dela é preservado. Para evitar PRs duplicados, o sincronizador reconhece conteúdo igual em PR aberto e atualiza PRs de sincronização existentes.
+O workflow possui dois modos de execução manual. `validation` verifica o catálogo já versionado, os testes e a compilação sem consultar as versões atuais dos cinco repositórios ou abrir PRs. `sync` consulta as branches padrão de Aplicacoes, Servicos-e-Integracoes, Ferramentas, IA-Aplicada e Jogos. A geração não usa IA nem RepoAtlas. A programação diária fica desativada nesta versão até a validação da apresentação e a autorização de Pedro.
 
-## Configuração
+O script valida os cinco arquivos e confirma a visibilidade de cada origem antes de gerar frontend/src/data/collections.generated.ts. Falhas interrompem a atualização. Quando o resultado difere da branch padrão, o workflow cria ou atualiza um PR. Não realiza merge. Se o PR existente contiver alterações humanas ou arquivos inesperados, a execução pede revisão.
 
-São necessárias duas GitHub Apps:
+O token padrão do workflow precisa de contents:write e pull-requests:write no portfólio. A configuração do repositório deve permitir que o GitHub Actions crie PRs. A integração do PR segue as proteções da branch e a revisão de Pedro.
 
-1. **Leitura do catálogo**: instalada somente em `PHnsilva/catálogo privado central`, com permissão `Contents: read`.
-2. **Publicação de coleções**: instalada em `Aplicacoes`, `Servicos-e-Integracoes`, `Ferramentas`, `IA-Aplicada`, `Jogos` e `portfolio-PHnsilva`, com permissões `Contents: read/write` e `Pull requests: read/write`.
+## Validação local
 
-No repositório `portfolio-PHnsilva`, configure:
+Execute node --test scripts/tests/*.test.mjs. Para uma prévia sem acesso ao GitHub, execute node scripts/sync-public-collections.mjs --input-dir DIRETORIO --output ARQUIVO. O diretório deve conter uma pasta por repositório de coleção com catalog.json. A prévia local não confirma visibilidade no GitHub.
 
-| Tipo | Nome |
-| --- | --- |
-| Variável | `ATLAS_READ_APP_ID` |
-| Variável | `COLLECTION_WRITE_APP_ID` |
-| Segredo | `CATALOG_REPOSITORY_NAME` |
-| Segredo | `ATLAS_READ_APP_PRIVATE_KEY` |
-| Segredo | `COLLECTION_WRITE_APP_PRIVATE_KEY` |
+Execute `node scripts/validate-portfolio-snapshot.mjs` para conferir o contrato e a geração determinística do conteúdo versionado. Esse comando não altera arquivos nem consulta serviços externos.
 
-Os IDs são valores de configuração. Em `CATALOG_REPOSITORY_NAME`, informe somente o nome do repositório privado, sem o proprietário. As chaves privadas e esse nome ficam nos segredos do GitHub; não os armazene no código, no catálogo público ou em mensagens.
-
-As alterações de catálogo e do workflow precisam estar integradas nas respectivas branches padrão antes da ativação. Depois, execute o workflow manualmente e confira os PRs produzidos antes de integrar qualquer um.
-
-## Curadoria e limites
-
-Para incluir um novo projeto público ou atualizar sua apresentação, registre uma entrada em `catalog/repositories.json` no catálogo central com categoria, subseção, ordem, nomes e resumos PT/EN, ícone, participação e fontes públicas. Não é necessário editar os README das coleções nem o arquivo gerado do portfólio.
-
-A automação aceita somente as cinco categorias existentes e suas subseções definidas no catálogo. Uma nova categoria exige atualização explícita da configuração de destinos. Metadados incompletos, URLs inconsistentes, duplicatas, participação sem evidência ou visibilidade diferente de pública interrompem a execução antes de qualquer escrita.
-
-A classificação e os resumos são editoriais. O sincronizador não descobre novos repositórios, não interpreta alterações de código, não infere autoria ou status e não publica projetos privados. O curador confirma os dados no catálogo; a automação os replica por PR.
+A sincronização só pode funcionar depois que os cinco arquivos estiverem integrados nas respectivas branches padrão.

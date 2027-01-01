@@ -13,22 +13,15 @@ O portfólio é uma vitrine do trabalho de Pedro, sem chamada para contratação
 
 ## Vitrine
 
-Seis projetos com captura real, resumo curto e até três tecnologias no cartão. Os filtros separam projetos pessoais e em equipe. A autoria e o status detalhado são preservados nas páginas de cada projeto.
+A página inicial organiza os projetos públicos nas cinco coleções. Os cards de seleção aparecem acima dos filtros e dos projetos. Aplicações começa selecionada. Ao selecionar outro card, seu conteúdo substitui o anterior. Os projetos são apresentados em uma lista sem os títulos das subseções dos catálogos. Apenas um projeto permanece expandido por vez, com prévia, descrição e links. Tecnologias e contribuições em equipe aparecem quando disponíveis. Os filtros de participação e contexto acadêmico são independentes.
 
-| Projeto       | Razão da seleção                                                   |
-| ------------- | ------------------------------------------------------------------ |
-| APAC Feminina | Domínio real, estoque farmacêutico e desenvolvimento em equipe     |
-| CalendarMate  | Aplicação pessoal com agendamentos e integrações                   |
-| Meritum       | Autenticação, persistência e testes de API em um projeto acadêmico |
-| PsiHub        | Aplicação web/mobile, qualidade e trabalho em equipe               |
-| SlothBridge   | API reutilizável, isolamento de dados e sincronização de marketplaces |
-| SlothSignal   | Serviço reutilizável de notificações Web Push                      |
+As prévias publicadas ou capturas locais são associadas ao repositório em `catalogPreviews.ts`. Quando não existe uma captura cadastrada, a página apresenta uma ilustração identificada como tal. O link da aplicação publicada permanece disponível quando informado no catálogo.
 
-As imagens e seus limites estão registrados em [project-images.md](project-images.md). Capturas de login mostram a interface de acesso, não comprovam a operação de funcionalidades internas. Dados clínicos e sessões autenticadas não são incluídos.
+As páginas de detalhes existentes preservam os casos de estudo e suas imagens. Os limites das imagens estão registrados em [project-images.md](project-images.md). Capturas de login mostram a interface de acesso, não comprovam a operação de funcionalidades internas. Dados clínicos e sessões autenticadas não são incluídos.
 
 ## Coleções do GitHub
 
-A seção “Explore por coleção” aparece antes dos projetos em destaque. Ela apresenta links para as cinco categorias e para o acervo de engenharia Triangulum; abaixo, cada categoria expande seus projetos públicos agrupados nas subseções editoriais do catálogo. Cada item mostra o nome, o repositório e a participação individual ou em equipe, com resumo localizado em português e inglês. O catálogo não substitui a seleção independente dos seis projetos em destaque. Os dados da coleção são gerados; não devem ser mantidos manualmente no frontend.
+O Triangulum é apresentado separadamente como Base de Engenharia de Software, pois reúne modelos, guias e exemplos. Os dados das coleções são gerados pelo sincronizador descrito em [catalog-sync.md](catalog-sync.md) e não devem ser mantidos manualmente no frontend.
 
 ## Referências de apresentação
 

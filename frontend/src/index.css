@@ -716,7 +716,9 @@ h2 {
   background: var(--bg);
   color: var(--ink);
   font-size: 13px;
-  transition: border-color 160ms ease, color 160ms ease;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
 }
 .github-collections-grid a:hover {
   border-color: var(--cyan);
@@ -864,6 +866,22 @@ h2 {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
+}
+.github-catalog-details dl {
+  margin: 5px 0 0 23px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.github-catalog-details dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.github-catalog-details dt {
+  font-weight: 600;
+}
+.github-catalog-details dd {
+  margin: 0;
 }
 .about-section {
   display: grid;
@@ -2046,6 +2064,288 @@ h2 {
 }
 .form-feedback.error {
   color: #f1b1a0;
+}
+
+.public-catalog .section-heading {
+  margin-bottom: 24px;
+}
+.catalog-projects a:hover,
+.catalog-collection-link:hover {
+  color: var(--accent);
+}
+.catalog-collection {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+.catalog-project-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.catalog-projects {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.catalog-projects > li + li {
+  border-top: 1px solid var(--line);
+}
+.catalog-tag {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.catalog-projects p,
+.catalog-project-detail {
+  max-width: 76ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.catalog-project-detail strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+.catalog-project-detail ul {
+  margin: 3px 0 0;
+  padding-left: 18px;
+}
+.catalog-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+.public-catalog a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.public-catalog .project-filters {
+  margin-bottom: 24px;
+}
+.catalog-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.catalog-cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  min-height: 84px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+.catalog-cards button:hover,
+.catalog-cards button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.catalog-card-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+.catalog-collection {
+  padding: 0;
+}
+.catalog-collection:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.catalog-collection-title,
+.catalog-project-heading h4 {
+  margin: 0;
+}
+.catalog-collection-title button,
+.catalog-project-heading button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+}
+.catalog-collection-title button {
+  width: 100%;
+  min-height: 70px;
+  padding: 14px 8px;
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 650;
+}
+.catalog-collection-title button[aria-expanded='true'] {
+  color: var(--accent);
+}
+.catalog-collection-title small {
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.catalog-chevron {
+  color: var(--accent);
+  margin-left: auto;
+  font-weight: 500;
+}
+.catalog-collection-link,
+.catalog-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan);
+  font: 12px var(--mono);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.catalog-collection-link {
+  margin: 0 8px 12px;
+}
+.catalog-projects > li {
+  padding: 0;
+  border-left: 0;
+}
+.catalog-project-heading {
+  gap: 4px 14px;
+  padding: 4px 8px;
+}
+.catalog-project-heading h4 {
+  flex: 1 1 180px;
+}
+.catalog-project-heading button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.catalog-project-heading button[aria-expanded='true'] {
+  color: var(--accent);
+}
+.catalog-project-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) minmax(0, 1fr);
+  gap: 20px;
+  padding: 8px 8px 20px;
+}
+.catalog-preview {
+  margin: 0;
+}
+.catalog-preview img,
+.catalog-illustration {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+}
+.catalog-preview img {
+  display: block;
+  object-fit: contain;
+}
+.catalog-preview figcaption {
+  color: var(--muted);
+  font: 11px var(--mono);
+  margin-top: 7px;
+}
+.catalog-illustration {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #302821, #1d2929);
+}
+.catalog-illustration-window {
+  width: 68%;
+  border: 1px solid #706052;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #211f1d;
+}
+.catalog-illustration-bar {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.catalog-illustration-bar i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.catalog-illustration-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+.catalog-illustration-content > span {
+  font-size: 26px;
+}
+.catalog-illustration-content > div {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.catalog-illustration-content b {
+  color: var(--ink);
+  font: 11px var(--mono);
+  overflow-wrap: anywhere;
+}
+.catalog-illustration-content i {
+  height: 4px;
+  border-radius: 3px;
+  background: #706052;
+}
+.catalog-illustration-content i:last-child {
+  width: 65%;
+  background: var(--cyan);
+}
+.catalog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.catalog-project-copy p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.catalog-empty {
+  margin: 8px;
+}
+.public-catalog button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .catalog-project-body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .catalog-preview {
+    max-width: 360px;
+  }
+  .catalog-cards,
+  .public-catalog .project-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-cards button {
+    min-height: 60px;
+    padding: 9px;
+  }
+  .public-catalog .project-filters button {
+    padding: 10px 6px;
+  }
 }
 @media (max-width: 600px) {
   .github-collections {

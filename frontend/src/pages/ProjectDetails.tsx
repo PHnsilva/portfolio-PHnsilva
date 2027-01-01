@@ -49,7 +49,9 @@ export default function ProjectDetails() {
           {[
             { title: b('O problema', 'The problem'), text: project.problem },
             { title: b('A solução', 'The approach'), text: project.approach },
-            { title: b('Minha participação', 'My contribution'), text: project.contribution },
+            ...(project.kind === 'team'
+              ? [{ title: b('Minha participação', 'My contribution'), text: project.contribution }]
+              : []),
           ].map((section, index) => (
             <section key={section.title.pt}>
               <span className="mono">0{index + 1}</span>
