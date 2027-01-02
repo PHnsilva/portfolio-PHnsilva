@@ -10,6 +10,8 @@ O catálogo aceita somente links de repositórios públicos verificáveis. Proje
 
 As descrições apresentam o problema, a solução e o motivo do fluxo em linguagem acessível. As tecnologias e suas funções ficam em campo separado. Contribution e contributionEn são permitidos somente em projetos em equipe, inclusive acadêmicos, e devem identificar apenas a participação comprovada de Pedro. Projetos individuais não exibem essa seção.
 
+Complementos de apresentação, páginas de detalhes e a origem das prévias estão descritos em [Apresentação dos projetos](catalog-presentation.md).
+
 ## Execução
 
 O workflow possui dois modos de execução manual. `validation` verifica o catálogo já versionado, os testes e a compilação sem consultar as versões atuais dos cinco repositórios ou abrir PRs. `sync` consulta as branches padrão de Aplicacoes, Servicos-e-Integracoes, Ferramentas, IA-Aplicada e Jogos. A geração não usa IA nem RepoAtlas. A programação diária fica desativada nesta versão até a validação da apresentação e a autorização de Pedro.

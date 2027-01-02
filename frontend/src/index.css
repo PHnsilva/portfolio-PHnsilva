@@ -2255,6 +2255,14 @@ h2 {
   font: 11px var(--mono);
   margin-top: 7px;
 }
+.catalog-detail-page > .catalog-preview {
+  max-width: 760px;
+}
+.catalog-detail-page .detail-stories li {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
 .catalog-illustration {
   display: grid;
   place-items: center;
